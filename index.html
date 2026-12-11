@@ -30,15 +30,31 @@ main{padding:28px clamp(18px,4vw,58px);max-width:1500px;width:100%;margin:auto}.
 .auth-close{float:right;background:none;color:#aaa;font-size:22px}
 .auth-message{min-height:18px;color:var(--lime);font-size:12px;margin-top:12px}
 @media(max-width:760px){.auth-status{display:none}.auth-btn{padding:9px 12px}}
+
+/* VIBEX cloud music additions */
+.cloud-status{font-size:11px;color:var(--lime);margin-top:10px;min-height:16px;line-height:1.5}
+.playlist-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.album-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px}
+.album-card{background:#151821;border:1px solid #292e3a;border-radius:14px;padding:14px;text-align:left;min-height:120px;display:flex;flex-direction:column;justify-content:end;background:linear-gradient(145deg,#34452a,#151821 75%)}
+.album-card strong{font:600 13px 'Space Grotesk';overflow-wrap:anywhere}.album-card small{color:#b4baa9;font-size:10px;margin-top:6px}
+.playlist-card{background:#151821;border:1px solid #292e3a;border-radius:14px;padding:14px;text-align:left;min-height:75px}
+.playlist-card strong{display:block;font:600 13px 'Space Grotesk';overflow-wrap:anywhere}
+.playlist-card small{display:block;color:var(--muted);font-size:10px;margin-top:6px}
+.playlist-card.active,.playlist-card:hover{border-color:var(--lime);background:#1b2117}
+.track-actions{display:flex;align-items:center;justify-content:flex-end;gap:4px}
+.track-actions .mini{font-size:15px;padding:5px}
+@media(max-width:760px){.playlist-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head>
 <body><div class="app">
 <aside class="sidebar"><div class="logo">VIBE<span>X</span></div><div class="navlabel">MENU</div><nav class="nav"><button class="active" data-page="home"><span class="ico">⌂</span> Home</button><button data-page="liked"><span class="ico">♡</span> Liked songs</button><button data-page="library"><span class="ico">▤</span> Your library</button></nav><div class="navlabel">YOUR SPACE</div><nav class="nav"><button data-page="upload"><span class="ico">＋</span> Add your music</button></nav><div class="side-note">YOUR SOUND. YOUR SPACE.<br>Made to feel every frequency.</div></aside>
 <main><div class="topbar"><div><div class="greet">GOOD EVENING</div><div class="sub">Your personal sound space</div></div><label class="search"><span>⌕</span><input id="search" placeholder="Search songs, artists..."></label><div class="auth-actions"><span class="auth-status" id="authStatus">Not signed in</span><button class="auth-btn" id="authOpen">Log in</button></div></div>
 <section class="hero"><div class="hero-copy"><div class="eyebrow">WELCOME TO YOUR FREQUENCY</div><h1>Feel every<br>frequency.</h1><p>Music for every mood. A clean space, a deep vibe, and your favourite sounds — all in one place.</p><button class="pill" onclick="document.getElementById('fileInput').click()">＋ ADD YOUR MUSIC</button></div><div class="disc"></div></section>
 <div class="section-head"><div><h2>Find your vibe</h2><div class="sub">Pick a mood. Press play.</div></div></div><div class="moods"><div class="mood" data-mood="Chill">☁ CHILL<small>Slow down & breathe</small></div><div class="mood" data-mood="Focus">◉ FOCUS<small>Get in the zone</small></div><div class="mood" data-mood="Energy">↗ ENERGY<small>Turn it up</small></div><div class="mood" data-mood="Late Night">☾ LATE NIGHT<small>After-hours feels</small></div></div>
-<div class="section-head"><div><h2 id="listTitle">Your tracks</h2><div class="sub" id="listSub">Your music collection</div></div><button class="textbtn" onclick="document.getElementById('fileInput').click()">＋ Add tracks</button></div>
+<div class="section-head"><div><h2>Albums</h2><div class="sub">Explore music by album</div></div></div><div class="album-grid" id="albums"><div class="empty">Albums will appear here.</div></div>
+<div class="section-head"><div><h2 id="listTitle">All public tracks</h2><div class="sub" id="listSub">Public VIBEX music catalogue</div></div><button class="textbtn" onclick="document.getElementById('fileInput').click()">＋ Add tracks</button></div>
 <div class="tracklist" id="tracks"><div class="empty">Your music library is waiting.<br>Add MP3, WAV or other audio files to get started.</div></div>
-<div class="section-head"><div><h2>Build your library</h2><div class="sub">Add audio files stored on your device</div></div></div><div class="uploadbox"><div><strong>Bring your music to VIBEX</strong><p>Choose audio files from your device. They stay in this browser session.</p></div><button onclick="document.getElementById('fileInput').click()">Choose files ↗</button></div>
+<div class="section-head"><div><h2>Cloud music storage</h2><div class="sub">Owner uploads · public listening · no visitor login required</div></div></div><div class="uploadbox"><div><strong>Bring your music to VIBEX</strong><p>Upload tracks to the public VIBEX catalogue (maximum 50 MB per file).</p><div class="cloud-status" id="uploadStatus" aria-live="polite"></div></div><button id="chooseFiles">Upload music ↗</button></div>
+<div class="section-head"><div><h2>Your playlists</h2><div class="sub">Create playlists and add your cloud tracks</div></div><button class="textbtn" id="createPlaylist">＋ New playlist</button></div><div class="playlist-grid" id="playlists"><div class="empty">Log in to create cloud playlists.</div></div>
 <input id="fileInput" type="file" accept="audio/*" multiple hidden>
 </main></div>
 <div class="mobile-nav"><button class="active" data-page="home">⌂<span>Home</span></button><button data-page="liked">♡<span>Liked</span></button><button data-page="library">▤<span>Library</span></button><button data-page="upload" onclick="document.getElementById('fileInput').click()">＋<span>Add music</span></button></div>
@@ -68,71 +84,200 @@ main{padding:28px clamp(18px,4vw,58px);max-width:1500px;width:100%;margin:auto}.
 const SUPABASE_URL = 'https://hxprdfhzuirmrqdzhwpo.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh4cHJkZmh6dWlybXJxZHpod3BvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0NjQ1NTQsImV4cCI6MjExMjA0MDU1NH0.2LHD8f29u5Wuro3f_D5lkQcMUoWkw16jcggHuv1BYys';
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-const $=s=>document.querySelector(s), audio=$('#audio');let songs=[],current=-1,view='home',liked=new Set(),urls=[];
+const VIBEX_OWNER_ID = '91b5105b-7456-4a22-be8d-3704d17fefe3';
+const $=s=>document.querySelector(s), audio=$('#audio');
+let songs=[],current=-1,view='home',liked=new Set(),playlists=[],playlistTrackIds=new Map(),activePlaylistId=null,currentUser=null;
 
-// VIBEX account authentication (Supabase)
+// Account authentication
 const authModal = $('#authModal');
-function showAuth(message='') {
-  $('#authMessage').textContent = message;
-  authModal.classList.add('open');
-}
+function showAuth(message='') { $('#authMessage').textContent=message; authModal.classList.add('open'); }
 function closeAuth(){ authModal.classList.remove('open'); }
 function setAuthUI(user){
-  $('#authStatus').textContent = user ? user.email : 'Not signed in';
-  $('#authOpen').textContent = user ? 'Account' : 'Log in';
-  $('#authLogout').style.display = user ? 'block' : 'none';
-  $('#authLogin').style.display = user ? 'none' : 'block';
-  $('#authSignup').style.display = user ? 'none' : 'block';
-  $('#authTitle').textContent = user ? 'Your VIBEX account' : 'Welcome to VIBEX';
-  $('#authDescription').textContent = user ? 'You are signed in.' : 'Log in or create your VIBEX account.';
-  if(user) { $('#authEmail').value = user.email || ''; $('#authEmail').disabled = true; $('#authPassword').style.display='none'; }
-  else { $('#authEmail').disabled = false; $('#authPassword').style.display='block'; }
+  $('#authStatus').textContent=user?(user.id===VIBEX_OWNER_ID?'OWNER · '+user.email:'Signed in'):'Public listening';
+  $('#authOpen').textContent=user?'Account':'Log in';
+  $('#authLogout').style.display=user?'block':'none';
+  $('#authLogin').style.display=user?'none':'block';
+  $('#authSignup').style.display='none';
+  $('#authTitle').textContent=user?'Your VIBEX account':'Welcome to VIBEX';
+  $('#authDescription').textContent=user?(user.id===VIBEX_OWNER_ID?'Owner access enabled. You can manage the public music catalogue.':'You can listen to the public catalogue. Owner access is restricted.'):'Public music is open. Owner login is only needed to upload and manage music.';
+  if(user){$('#authEmail').value=user.email||'';$('#authEmail').disabled=true;$('#authPassword').style.display='none';}
+  else{$('#authEmail').disabled=false;$('#authPassword').style.display='block';}
 }
-$('#authOpen').addEventListener('click', async ()=>{
-  const {data:{session}} = await supabaseClient.auth.getSession();
-  setAuthUI(session?.user || null);
-  showAuth();
-});
-$('#authClose').addEventListener('click', closeAuth);
-authModal.addEventListener('click', e=>{ if(e.target===authModal) closeAuth(); });
-$('#authSignup').addEventListener('click', async ()=>{
-  const email=$('#authEmail').value.trim(), password=$('#authPassword').value;
-  if(!email || password.length<6){ $('#authMessage').textContent='Enter a valid email and password (minimum 6 characters).'; return; }
+$('#authOpen').addEventListener('click',async()=>{const {data:{session}}=await supabaseClient.auth.getSession();setAuthUI(session?.user||null);showAuth();});
+$('#authClose').addEventListener('click',closeAuth);
+authModal.addEventListener('click',e=>{if(e.target===authModal)closeAuth();});
+$('#authSignup').addEventListener('click',async()=>{
+  const email=$('#authEmail').value.trim(),password=$('#authPassword').value;
+  if(!email||password.length<6){$('#authMessage').textContent='Enter a valid email and password (minimum 6 characters).';return;}
   $('#authMessage').textContent='Creating account…';
   const {data,error}=await supabaseClient.auth.signUp({email,password});
-  $('#authMessage').textContent=error ? error.message : (data.session ? 'Account created. You are signed in!' : 'Account created. Check your email to confirm, then log in.');
+  $('#authMessage').textContent=error?error.message:(data.session?'Account created. You are signed in!':'Account created. Check your email to confirm, then log in.');
+  if(data.session)closeAuth();
 });
-$('#authLogin').addEventListener('click', async ()=>{
-  const email=$('#authEmail').value.trim(), password=$('#authPassword').value;
-  if(!email || !password){ $('#authMessage').textContent='Enter your email and password.'; return; }
+$('#authLogin').addEventListener('click',async()=>{
+  const email=$('#authEmail').value.trim(),password=$('#authPassword').value;
+  if(!email||!password){$('#authMessage').textContent='Enter your email and password.';return;}
   $('#authMessage').textContent='Logging in…';
   const {error}=await supabaseClient.auth.signInWithPassword({email,password});
-  $('#authMessage').textContent=error ? error.message : 'Login successful!';
+  $('#authMessage').textContent=error?error.message:'Login successful!';
+  if(!error)closeAuth();
 });
-$('#authLogout').addEventListener('click', async ()=>{
+$('#authLogout').addEventListener('click',async()=>{
   const {error}=await supabaseClient.auth.signOut();
-  $('#authMessage').textContent=error ? error.message : 'You are logged out.';
+  $('#authMessage').textContent=error?error.message:'You are logged out.';
 });
-supabaseClient.auth.onAuthStateChange((_event,session)=>{
-  setAuthUI(session?.user || null);
-});
-(async()=>{
-  const {data:{session}}=await supabaseClient.auth.getSession();
-  setAuthUI(session?.user || null);
-})();
 
-const fmt=n=>{if(!isFinite(n))return'0:00';return Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0')};
-function render(){let q=$('#search').value.toLowerCase();let list=songs.filter((s,i)=>(view!=='liked'||liked.has(i))&&(view!=='home'||true)&&(s.name+' '+s.artist).toLowerCase().includes(q));$('#listTitle').textContent=view==='liked'?'Liked songs':view==='library'?'Your library':view==='upload'?'Your tracks':'Your tracks';$('#listSub').textContent=list.length+' tracks in this view';$('#tracks').innerHTML=list.length?list.map(s=>{let i=songs.indexOf(s);return `<div class="track"><div class="cover">♫</div><div><div class="trackname">${esc(s.name)}</div><div class="artist">${esc(s.artist)}</div></div><div class="duration">${fmt(s.duration)}</div><button class="mini" onclick="toggleLike(${i})">${liked.has(i)?'♥':'♡'}</button><button class="mini" onclick="playSong(${i})">▶</button></div>`}).join(''):'<div class="empty">No tracks here yet. Add some music to get started.</div>'}
-function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-$('#fileInput').addEventListener('change',e=>{[...e.target.files].forEach(f=>{let url=URL.createObjectURL(f);urls.push(url);songs.push({name:f.name.replace(/\.[^.]+$/,''),artist:'Local audio',url,duration:0});let a=new Audio(url);a.addEventListener('loadedmetadata',()=>{songs.find(s=>s.url===url).duration=a.duration;render()})});render();e.target.value=''});
-function playSong(i){if(i<0||i>=songs.length)return;current=i;audio.src=songs[i].url;audio.play();$('#nowTitle').textContent=songs[i].name;$('#nowArtist').textContent=songs[i].artist;$('#play').textContent='Ⅱ';$('#likeCurrent').textContent=liked.has(i)?'♥':'♡';}
-function toggleLike(i){liked.has(i)?liked.delete(i):liked.add(i);render();if(i===current)$('#likeCurrent').textContent=liked.has(i)?'♥':'♡'}
-$('#play').onclick=()=>{if(current<0){if(songs.length)playSong(0);return}if(audio.paused){audio.play();$('#play').textContent='Ⅱ'}else{audio.pause();$('#play').textContent='▶'}};
-$('#next').onclick=()=>playSong((current+1)%songs.length);$('#prev').onclick=()=>playSong((current-1+songs.length)%songs.length);
-$('#likeCurrent').onclick=()=>{if(current>=0)toggleLike(current)};
-audio.ontimeupdate=()=>{$('#seek').value=audio.duration?audio.currentTime/audio.duration*100:0;$('#currentTime').textContent=fmt(audio.currentTime);$('#totalTime').textContent=fmt(audio.duration)};
-$('#seek').oninput=()=>{if(audio.duration)audio.currentTime=audio.duration*$('#seek').value/100};$('#volume').oninput=()=>audio.volume=$('#volume').value;audio.onended=()=>playSong((current+1)%songs.length);
+const fmt=n=>{if(!isFinite(Number(n)))return'0:00';return Math.floor(Number(n)/60)+':'+String(Math.floor(Number(n)%60)).padStart(2,'0');};
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function setStatus(message,isError=false){const el=$('#uploadStatus');el.textContent=message;el.style.color=isError?'#ff9b9b':'var(--lime)';}
+function clearAccountData(){audio.pause();audio.removeAttribute('src');audio.load();songs=[];liked.clear();playlists=[];playlistTrackIds.clear();activePlaylistId=null;current=-1;view='home';$('#nowTitle').textContent='Nothing playing';$('#nowArtist').textContent='Choose a track to begin';$('#play').textContent='▶';$('#likeCurrent').textContent='♡';setStatus('');render();renderPlaylists();}
+
+async function loadCloudData(user){
+  currentUser=user||null;
+  setStatus('Loading public VIBEX music…');
+  try{
+    const {data:trackRows,error:trackError}=await supabaseClient.from('vibex_tracks').select('*').order('created_at',{ascending:false});
+    if(trackError)throw trackError;
+    songs=(trackRows||[]).map(t=>({id:t.id,name:t.title,artist:t.artist||'Unknown artist',album:t.album_name||'Singles',duration:Number(t.duration_seconds)||0,storage_path:t.storage_path,isCloud:true}));
+    liked.clear();playlists=[];playlistTrackIds.clear();activePlaylistId=null;
+    if(user && user.id===VIBEX_OWNER_ID){
+      const [likeRes,playlistRes]=await Promise.all([
+        supabaseClient.from('vibex_liked_songs').select('track_id'),
+        supabaseClient.from('vibex_playlists').select('*').order('created_at',{ascending:false})
+      ]);
+      if(likeRes.error)throw likeRes.error;
+      if(playlistRes.error)throw playlistRes.error;
+      liked=new Set((likeRes.data||[]).map(x=>x.track_id));
+      playlists=playlistRes.data||[];
+      const ids=playlists.map(p=>p.id);
+      if(ids.length){
+        const {data,error}=await supabaseClient.from('vibex_playlist_tracks').select('playlist_id,track_id').in('playlist_id',ids);
+        if(error)throw error;
+        (data||[]).forEach(row=>{if(!playlistTrackIds.has(row.playlist_id))playlistTrackIds.set(row.playlist_id,new Set());playlistTrackIds.get(row.playlist_id).add(row.track_id);});
+      }
+    }
+    setStatus(`${songs.length} public songs available${user?.id===VIBEX_OWNER_ID?' · Owner mode':''}`);
+    render();renderPlaylists();renderAlbums();
+  }catch(error){setStatus('Cloud catalogue error: '+(error.message||'Please try again.'),true);console.error('VIBEX public catalogue:',error);}
+}
+
+function visibleSongs(){
+  let q=$('#search').value.toLowerCase();
+  return songs.filter(s=>{
+    const matches=(s.name+' '+s.artist).toLowerCase().includes(q);
+    if(!matches)return false;
+    if(view==='liked')return liked.has(s.id);
+    if(view==='playlist'&&activePlaylistId)return (playlistTrackIds.get(activePlaylistId)||new Set()).has(s.id);
+    if(view==='album')return (s.album||'Singles')===window.activeAlbumName;
+    return true;
+  });
+}
+function render(){
+  const list=visibleSongs();
+  const active=playlists.find(p=>p.id===activePlaylistId);
+  $('#listTitle').textContent=view==='liked'?'Liked songs':view==='library'?'Your library':view==='upload'?'All public tracks':view==='playlist'?(active?.name||'Playlist'):view==='album'?(window.activeAlbumName||'Album'):'All public tracks';
+  $('#listSub').textContent=`${list.length} tracks in this view`;
+  $('#tracks').innerHTML=list.length?list.map(s=>{
+    const i=songs.indexOf(s);
+    return `<div class="track"><div class="cover">♫</div><div><div class="trackname">${esc(s.name)}</div><div class="artist">${esc(s.artist)}</div></div><div class="duration">${fmt(s.duration)}</div><div class="track-actions"><button class="mini" title="${liked.has(s.id)?'Unlike':'Like'}" onclick="toggleLike('${s.id}')">${liked.has(s.id)?'♥':'♡'}</button><button class="mini" title="Add to playlist" onclick="addTrackToPlaylist('${s.id}')">＋</button><button class="mini" title="Play" onclick="playSong(${i})">▶</button></div></div>`;
+  }).join(''):'<div class="empty">No tracks here yet. Upload music to your cloud library to get started.</div>';
+}
+function renderAlbums(){
+  const el=$('#albums');
+  const groups=new Map();
+  songs.forEach(song=>{const name=song.album||'Singles';if(!groups.has(name))groups.set(name,[]);groups.get(name).push(song);});
+  if(!groups.size){el.innerHTML='<div class="empty">No albums published yet.</div>';return;}
+  el.innerHTML=[...groups.entries()].map(([name,tracks])=>`<button class="album-card" onclick="openAlbum('${encodeURIComponent(name)}')"><strong>▰ ${esc(name)}</strong><small>${tracks.length} ${tracks.length===1?'track':'tracks'} · ${esc(tracks[0].artist)}</small></button>`).join('');
+}
+window.openAlbum=encodedName=>{const name=decodeURIComponent(encodedName);view='album';activePlaylistId=null;window.activeAlbumName=name;$('#search').value='';render();$('#tracks').scrollIntoView({behavior:'smooth',block:'center'});};
+function renderPlaylists(){
+  const el=$('#playlists');
+  if(!currentUser || currentUser.id!==VIBEX_OWNER_ID){el.innerHTML='<div class="empty">Public listening is open. Owner playlists are managed from the admin account.</div>';return;}
+  if(!playlists.length){el.innerHTML='<div class="empty">No playlists yet. Tap “New playlist” to create one.</div>';return;}
+  el.innerHTML=playlists.map(p=>`<button class="playlist-card ${activePlaylistId===p.id?'active':''}" onclick="openPlaylist('${p.id}')"><strong>♫ ${esc(p.name)}</strong><small>${(playlistTrackIds.get(p.id)||new Set()).size} songs · Open playlist</small></button>`).join('');
+}
+window.openPlaylist=id=>{activePlaylistId=id;view='playlist';document.querySelectorAll('[data-page]').forEach(x=>x.classList.remove('active'));render();renderPlaylists();$('#tracks').scrollIntoView({behavior:'smooth',block:'center'});};
+window.toggleLike=async id=>{
+  if(!currentUser || currentUser.id!==VIBEX_OWNER_ID){showAuth('Only the VIBEX owner can manage account features.');return;}
+  const wasLiked=liked.has(id);liked[wasLiked?'delete':'add'](id);render();if(current===songs.findIndex(s=>s.id===id))$('#likeCurrent').textContent=liked.has(id)?'♥':'♡';
+  const result=wasLiked?await supabaseClient.from('vibex_liked_songs').delete().eq('user_id',currentUser.id).eq('track_id',id):await supabaseClient.from('vibex_liked_songs').insert({user_id:currentUser.id,track_id:id});
+  if(result.error){wasLiked?liked.add(id):liked.delete(id);render();setStatus('Could not update like: '+result.error.message,true);}
+};
+window.addTrackToPlaylist=async trackId=>{
+  if(!currentUser || currentUser.id!==VIBEX_OWNER_ID){showAuth('Owner login is required to manage playlists.');return;}
+  if(!playlists.length){alert('Create a playlist first using New playlist.');return;}
+  const choices=playlists.map((p,i)=>`${i+1}. ${p.name}`).join('\n');
+  const answer=prompt('Choose playlist number:\n'+choices);
+  if(answer===null)return;
+  const index=Number(answer)-1,playlist=playlists[index];
+  if(!playlist){alert('That playlist number is not valid.');return;}
+  const {error}=await supabaseClient.from('vibex_playlist_tracks').insert({playlist_id:playlist.id,track_id:trackId});
+  if(error&&error.code!=='23505'){alert('Could not add song: '+error.message);return;}
+  if(!playlistTrackIds.has(playlist.id))playlistTrackIds.set(playlist.id,new Set());
+  playlistTrackIds.get(playlist.id).add(trackId);render();renderPlaylists();
+};
+$('#createPlaylist').onclick=async()=>{
+  if(!currentUser || currentUser.id!==VIBEX_OWNER_ID){showAuth('Only the VIBEX owner can create playlists.');return;}
+  const name=prompt('Enter a playlist name (up to 80 characters):');
+  if(name===null)return;
+  if(!name.trim()||name.trim().length>80){alert('Playlist name must be between 1 and 80 characters.');return;}
+  const {data,error}=await supabaseClient.from('vibex_playlists').insert({user_id:currentUser.id,name:name.trim()}).select().single();
+  if(error){alert('Could not create playlist: '+error.message);return;}
+  playlists.unshift(data);playlistTrackIds.set(data.id,new Set());renderPlaylists();
+};
+
+async function playSong(i){
+  if(i<0||i>=songs.length)return;
+  const song=songs[i];current=i;
+  try{
+    const {data}=supabaseClient.storage.from('vibex-music').getPublicUrl(song.storage_path);
+    if(!data?.publicUrl)throw new Error('Public audio URL unavailable.');
+    audio.src=data.publicUrl;await audio.play();
+    $('#nowTitle').textContent=song.name;$('#nowArtist').textContent=song.artist;$('#play').textContent='Ⅱ';$('#likeCurrent').textContent=liked.has(song.id)?'♥':'♡';
+  }catch(error){setStatus('Could not play this track: '+error.message,true);console.error(error);}
+}
+$('#fileInput').addEventListener('change',async e=>{
+  const files=[...e.target.files];e.target.value='';
+  if(!files.length)return;
+  if(!currentUser || currentUser.id!==VIBEX_OWNER_ID){showAuth('Owner login is required to upload music. Visitors can listen without logging in.');return;}
+  const albumName=(prompt('Album name for this upload batch (leave blank for Singles):')||'Singles').trim()||'Singles';
+  const artistName=(prompt('Artist name:')||'VIBEX').trim()||'VIBEX';
+  for(let n=0;n<files.length;n++){
+    const file=files[n];
+    if(!file.type.startsWith('audio/')){setStatus(`Skipped ${file.name}: choose an audio file.`,true);continue;}
+    if(file.size>50*1024*1024){setStatus(`Skipped ${file.name}: file is larger than 50 MB.`,true);continue;}
+    setStatus(`Uploading ${n+1} of ${files.length}: ${file.name}…`);
+    const ext=(file.name.split('.').pop()||'mp3').toLowerCase().replace(/[^a-z0-9]/g,'')||'mp3';
+    const path=`${currentUser.id}/${crypto.randomUUID()}.${ext}`;
+    const mimeTypes={mp3:'audio/mpeg',wav:'audio/wav',m4a:'audio/mp4',mp4:'audio/mp4',aac:'audio/aac',ogg:'audio/ogg',flac:'audio/flac',webm:'audio/webm'};
+    const allowedTypes=['audio/mpeg','audio/mp3','audio/mp4','audio/aac','audio/wav','audio/x-wav','audio/ogg','audio/flac','audio/webm','audio/x-m4a'];
+    const mime=allowedTypes.includes(file.type)?file.type:(mimeTypes[ext]||'audio/mpeg');
+    try{
+      const {error:uploadError}=await supabaseClient.storage.from('vibex-music').upload(path,file,{contentType:mime,upsert:false});
+      if(uploadError)throw uploadError;
+      const meta=new Audio();const duration=await new Promise(resolve=>{meta.preload='metadata';const tempUrl=URL.createObjectURL(file);meta.onloadedmetadata=()=>{URL.revokeObjectURL(tempUrl);resolve(Number.isFinite(meta.duration)?meta.duration:0);};meta.onerror=()=>{URL.revokeObjectURL(tempUrl);resolve(0);};meta.src=tempUrl;});
+      const {error:insertError}=await supabaseClient.from('vibex_tracks').insert({user_id:currentUser.id,title:file.name.replace(/\.[^.]+$/,''),artist:artistName,album_name:albumName,storage_path:path,duration_seconds:duration,mime_type:mime,size_bytes:file.size});
+      if(insertError){await supabaseClient.storage.from('vibex-music').remove([path]);throw insertError;}
+    }catch(error){setStatus(`Upload failed for ${file.name}: ${error.message}`,true);console.error(error);}
+  }
+  await loadCloudData(currentUser);
+});
+$('#chooseFiles').onclick=()=>{if(!currentUser || currentUser.id!==VIBEX_OWNER_ID){showAuth('Only the VIBEX owner can upload. Everyone can listen without logging in.');return;}$('#fileInput').click();};
+$('#play').onclick=()=>{if(current<0){if(songs.length)playSong(0);return;}if(audio.paused){audio.play();$('#play').textContent='Ⅱ';}else{audio.pause();$('#play').textContent='▶';}};
+$('#next').onclick=()=>{if(songs.length)playSong((current+1)%songs.length);};
+$('#prev').onclick=()=>{if(songs.length)playSong((current-1+songs.length)%songs.length);};
+$('#likeCurrent').onclick=()=>{if(current>=0)toggleLike(songs[current].id);};
+audio.ontimeupdate=()=>{$('#seek').value=audio.duration?audio.currentTime/audio.duration*100:0;$('#currentTime').textContent=fmt(audio.currentTime);$('#totalTime').textContent=fmt(audio.duration);};
+$('#seek').oninput=()=>{if(audio.duration)audio.currentTime=audio.duration*$('#seek').value/100;};
+$('#volume').oninput=()=>audio.volume=$('#volume').value;
+audio.onended=()=>{if(songs.length)playSong((current+1)%songs.length);};
 $('#search').oninput=render;
-document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{view=b.dataset.page;document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===view));render()});
-document.querySelectorAll('.mood').forEach(m=>m.onclick=()=>{$('#search').value='';view='home';$('#listTitle').textContent=m.dataset.mood+' mood';$('#listSub').textContent='Add and play the tracks that match this vibe';render();document.querySelector('#tracks').scrollIntoView({behavior:'smooth',block:'center'})});
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{view=b.dataset.page;activePlaylistId=null;document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===view));render();});
+document.querySelectorAll('.mood').forEach(m=>m.onclick=()=>{$('#search').value='';view='home';activePlaylistId=null;$('#listTitle').textContent=m.dataset.mood+' mood';$('#listSub').textContent='Add and play the tracks that match this vibe';render();$('#tracks').scrollIntoView({behavior:'smooth',block:'center'});});
+supabaseClient.auth.onAuthStateChange((_event,session)=>{
+  const user=session?.user||null;setAuthUI(user);
+  // Public catalogue loads for visitors; owner-only tools load for the owner.
+  Promise.resolve().then(()=>loadCloudData(user));
+});
+(async()=>{const {data:{session}}=await supabaseClient.auth.getSession();setAuthUI(session?.user||null);await loadCloudData(session?.user||null);})();
 </script></body></html>
