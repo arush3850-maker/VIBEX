@@ -134,4 +134,5 @@ audio.ontimeupdate=()=>{$('#seek').value=audio.duration?audio.currentTime/audio.
 $('#seek').oninput=()=>{if(audio.duration)audio.currentTime=audio.duration*$('#seek').value/100};$('#volume').oninput=()=>audio.volume=$('#volume').value;audio.onended=()=>playSong((current+1)%songs.length);
 $('#search').oninput=render;
 document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{view=b.dataset.page;document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===view));render()});
-document.querySelectorAll('.mood').forEach(m=>m.onclick=()=>{$('#search').value='';view='home';$('#listTitle').textContent=m.dataset.mood+' mood';$('#listSub').textContent='Add and play the tracks that match this vibe';render
+document.querySelectorAll('.mood').forEach(m=>m.onclick=()=>{$('#search').value='';view='home';$('#listTitle').textContent=m.dataset.mood+' mood';$('#listSub').textContent='Add and play the tracks that match this vibe';render();document.querySelector('#tracks').scrollIntoView({behavior:'smooth',block:'center'})});
+</script></body></html>
