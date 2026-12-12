@@ -1,0 +1,35 @@
+VIBEX AI SETUP (PHONE-FRIENDLY)
+
+WHAT'S CHANGED
+- The assistant no longer displays the raw speech transcript as its reply.
+- Speech is sent to a Gemini conversational model through a Cloudflare Worker.
+- It understands Hindi, English and Hinglish and can map natural requests to music controls.
+- Your Gemini API key stays on Cloudflare as a Secret; it is not placed in index.html.
+
+STEP 1 — CREATE A GEMINI API KEY
+1. Open Google AI Studio: https://aistudio.google.com/app/apikey
+2. Create an API key. Keep it private. Do not paste it into chat or into index.html.
+
+STEP 2 — DEPLOY THE WORKER
+1. Open https://dash.cloudflare.com/ and sign in.
+2. Go to Workers & Pages → Create → Worker → Deploy.
+3. Open the new Worker and choose Edit code.
+4. Replace the sample code with the contents of worker.js, then Deploy.
+5. Open Worker Settings → Variables and Secrets → Add.
+6. Choose Secret. Name it exactly GEMINI_API_KEY. Paste the key from AI Studio as its value, then Deploy.
+7. Copy the Worker URL. It looks like https://your-worker.your-account.workers.dev
+
+STEP 3 — CONNECT THE APP
+1. Open index.html in a text editor.
+2. Find: const VIBEX_AI_ENDPOINT='https://YOUR-WORKER-NAME.YOUR-SUBDOMAIN.workers.dev/api/chat';
+3. Replace only the example domain with your actual Worker URL, keeping /api/chat at the end.
+   Example: const VIBEX_AI_ENDPOINT='https://vibex-ai.example.workers.dev/api/chat';
+4. Save index.html and upload/replace it in your website hosting (GitHub/Netlify).
+
+MODEL / COST
+The Worker defaults to gemini-2.5-flash. Google currently lists a free tier for Gemini 2.5 Flash, subject to limits and availability. Free use is not unlimited. Cloudflare Worker usage is also subject to Cloudflare account limits.
+
+IMPORTANT
+- Never share your Gemini API key with anyone.
+- Do not put the key in the HTML file or GitHub repository.
+- Browser microphone permission and browser autoplay rules still apply; the first permission/activation may require a tap.

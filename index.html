@@ -60,7 +60,7 @@
   <div class="tracklist collection-tracklist" id="collectionTracks"></div>
 </section>
 <div class="lyrics-panel" id="lyricsPanel" aria-live="polite"><div class="lyrics-head"><div><strong>Live Lyrics</strong><small id="lyricsTrackName">Now playing</small></div><div style="display:flex;gap:8px;align-items:center"><button id="lyricsEdit" title="Edit or paste synced lyrics" style="font-size:12px;border:1px solid #34563c;border-radius:20px;padding:7px 10px">Edit</button><button id="lyricsClose" aria-label="Close lyrics">×</button></div></div><div class="lyrics-body" id="lyricsBody"><div class="lyrics-empty">Play a song to find synced lyrics.</div></div></div>
-<div class="queue-panel" id="queuePanel"><div class="queue-head"><div><strong>Up Next</strong><small id="queueCount">0 songs</small></div><button id="queueClose">×</button></div><div id="queueList" class="queue-list"></div><div class="queue-actions"><button id="queueClear">Clear queue</button><button id="queueAddLibrary">Add all library songs</button></div></div><div class="lyrics-editor" id="lyricsEditor"><div class="lyrics-editor-card"><div class="queue-head"><div><strong>Edit synced lyrics</strong><small>Use LRC timestamps, one line per lyric</small></div><button id="lyricsEditorClose">×</button></div><textarea id="lyricsInput" placeholder="[00:12.00]First lyric line&#10;[00:16.50]Second lyric line" rows="10"></textarea><div class="lyrics-editor-actions"><button id="lyricsCancel">Cancel</button><button id="lyricsSave">Save lyrics</button></div><small>Saved on this device/browser only. Use [mm:ss.xx] format for karaoke sync.</small></div></div><div class="assistant-overlay" id="assistantOverlay" aria-hidden="true"><div class="assistant-card"><div class="assistant-top"><div class="assistant-orb">V</div><div><strong>VIBEX AI</strong><small id="assistantStatus">Your music assistant</small></div><button id="assistantClose" aria-label="Close assistant">×</button></div><div class="assistant-message" id="assistantMessage">Hi Kaushal! Main VIBEX hoon. Aap kya sunna chahenge?</div><button class="assistant-mic" id="assistantMic"><span>🎙️</span><b>Listening for you</b></button><div class="assistant-input-row"><input id="assistantText" placeholder="Try: Kesariya play karo"><button id="assistantSend">Send</button></div><small class="assistant-hint">Speak naturally in Hindi or English. I will search your uploaded music library.</small></div></div><input id="fileInput" type="file" accept="audio/*" multiple hidden></main></div>
+<div class="queue-panel" id="queuePanel"><div class="queue-head"><div><strong>Up Next</strong><small id="queueCount">0 songs</small></div><button id="queueClose">×</button></div><div id="queueList" class="queue-list"></div><div class="queue-actions"><button id="queueClear">Clear queue</button><button id="queueAddLibrary">Add all library songs</button></div></div><div class="lyrics-editor" id="lyricsEditor"><div class="lyrics-editor-card"><div class="queue-head"><div><strong>Edit synced lyrics</strong><small>Use LRC timestamps, one line per lyric</small></div><button id="lyricsEditorClose">×</button></div><textarea id="lyricsInput" placeholder="[00:12.00]First lyric line&#10;[00:16.50]Second lyric line" rows="10"></textarea><div class="lyrics-editor-actions"><button id="lyricsCancel">Cancel</button><button id="lyricsSave">Save lyrics</button></div><small>Saved on this device/browser only. Use [mm:ss.xx] format for karaoke sync.</small></div></div><div class="assistant-overlay" id="assistantOverlay" aria-hidden="true"><div class="assistant-card"><div class="assistant-top"><div class="assistant-orb">V</div><div><strong>VIBEX AI</strong><small id="assistantStatus">Your music assistant</small></div><button id="assistantClose" aria-label="Close assistant">×</button></div><div class="assistant-message" id="assistantMessage">Hi Kaushal! Main VIBEX hoon. Aap kya sunna chahenge?</div><button class="assistant-mic" id="assistantMic"><span>🎙️</span><b>Listening for you</b></button><div class="assistant-input-row"><input id="assistantText" placeholder="Try: Kesariya play karo"><button id="assistantSend">Send</button></div><small class="assistant-hint">Talk naturally in Hindi, English or Hinglish. I’ll understand you and control your music.</small></div></div><input id="fileInput" type="file" accept="audio/*" multiple hidden></main></div>
 <nav class="mobile-nav" aria-label="Main navigation"><button class="active" data-page="home"><span class="navico">⌂</span>Home</button><button data-page="search"><span class="navico">⌕</span>Search</button><button data-page="library"><span class="navico">▤</span>Library</button><button data-page="liked"><span class="navico">♥</span>Liked</button><button data-page="upload"><span class="navico">＋</span>Studio</button><button data-page="upgrade"><span class="navico">✦</span>Plus</button></nav>
 <footer class="player"><div class="now"><div class="cover">♫</div><div class="nowtext"><div class="trackname" id="nowTitle">Nothing playing</div><div class="artist" id="nowArtist">Choose a track to begin</div></div><button class="mini" id="queueToggle" title="Play queue">☷</button><button class="mini" id="lyricsToggle" title="Live lyrics">♫</button><button class="mini" id="likeCurrent">♡</button></div><div class="controls"><button id="shuffle" class="mode-btn" aria-label="Shuffle" title="Shuffle">⤨</button><button id="prev" aria-label="Previous">⏮</button><button class="play" id="play" aria-label="Play or pause">▶</button><button id="next" aria-label="Next">⏭</button><button id="repeat" class="mode-btn" aria-label="Repeat" title="Repeat">↻</button></div><div class="progress"><span id="currentTime">0:00</span><input id="seek" type="range" min="0" max="100" value="0"><span id="totalTime">0:00</span></div><div class="volume">♫ <input id="volume" type="range" min="0" max="1" step=".01" value=".8"></div></footer>
 <div class="auth-modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle"><div class="auth-card"><button class="auth-close" id="authClose" aria-label="Close">×</button><div class="brand" style="margin:0 0 18px">VIBE<span>X</span></div><h2 id="authTitle">Owner Login</h2><p id="authDescription">Only the VIBEX owner can upload and manage the public music catalogue. Everyone can listen without logging in.</p><label for="authEmail">Email</label><input id="authEmail" type="email" autocomplete="email" placeholder="Owner email"><label for="authPassword">Password</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="Your password"><div class="auth-row"><button class="auth-primary" id="authLogin">Log in</button><button class="auth-secondary" id="authSignup" style="display:none">Sign up</button></div><button class="auth-secondary" id="authLogout" style="display:none;width:100%;margin-top:10px">Log out</button><div class="auth-message" id="authMessage" aria-live="polite"></div></div></div><audio id="audio"></audio>
@@ -437,7 +437,9 @@ document.addEventListener('click',event=>{
   if(!row||event.target.closest('button'))return;
   const index=Number(row.dataset.songIndex);if(Number.isInteger(index)&&index>=0)playSong(index);
 });
-// VIBEX Voice Assistant: bilingual Hindi/English speech using browser-native APIs.
+// VIBEX AI endpoint: replace this with your deployed Cloudflare Worker URL.
+const VIBEX_AI_ENDPOINT='https://YOUR-WORKER-NAME.YOUR-SUBDOMAIN.workers.dev/api/chat';
+// Speech recognition captures speech; Gemini understands the meaning and replies naturally.
 const assistantOverlay=$('#assistantOverlay'),assistantStatus=$('#assistantStatus'),assistantMessage=$('#assistantMessage'),assistantMic=$('#assistantMic');
 let vibexRecognition=null,assistantListening=false,assistantGreeted=false,welcomeVoiceStarted=false,recognitionLang='hi-IN',autoListenAfterGreeting=false;
 function vibexSpeak(text,after){
@@ -470,25 +472,31 @@ function findVoiceSong(query){
     if(artist&&q===artist)score=92;return{song,index,score};}).sort((a,b)=>b.score-a.score);
   return ranked[0]&&ranked[0].score>=42?ranked[0]:null;
 }
-function runVoiceCommand(raw){
-  const original=String(raw||'').trim();const q=normalizeVoiceText(original);if(!q)return;
-  const english=/\b(play|pause|resume|next|previous|volume|louder|softer|search|find|song|track)\b/.test(q);
-  const reply=(hi,en)=>assistantSay(english?en:hi);
-  const has=(...terms)=>terms.some(term=>q.includes(term));
-  if(has('pause','ruk jao','rok do','band karo','रुक जाओ','रोक दो','बंद करो')){audio.pause();$('#play').textContent='▶';reply('Music pause kar diya, Kaushal.','Music paused, Kaushal.');return;}
-  if(has('resume','continue','wapas chalao','phir chalao','फिर चलाओ','दोबारा चलाओ')){audio.play().then(()=>$('#play').textContent='Ⅱ').catch(()=>{});reply('Music resume kar rahi hoon.','Resuming your music.');return;}
-  if(has('next song','next track','agla gaana','agle gaane','next','अगला गाना','अगला गाना चलाओ')){playNextInQueue();reply('Next song play kar rahi hoon.','Playing the next song.');return;}
-  if(has('previous song','previous track','pichla gaana','peeche wala','पिछला गाना','पीछे वाला')){if(songs.length)playSong((current-1+songs.length)%songs.length);reply('Previous song play kar rahi hoon.','Playing the previous song.');return;}
-  if(has('volume up','volume badhao','awaaz badhao','louder','आवाज़ बढ़ाओ','वॉल्यूम बढ़ाओ')){audio.volume=Math.min(1,audio.volume+.15);$('#volume').value=audio.volume;reply('Volume badha diya.','Volume increased.');return;}
-  if(has('volume down','volume kam','awaaz kam','softer','आवाज़ कम','वॉल्यूम कम')){audio.volume=Math.max(0,audio.volume-.15);$('#volume').value=audio.volume;reply('Volume kam kar diya.','Volume decreased.');return;}
-  let query=original.replace(/^(hey )?vibex[ ,]*/i,'').trim();
-  query=query.replace(/^(please\s+)?(play|bajao|chalao|lagao|sunao|suna do|प्ले|बजाओ|चलाओ|लगाओ)\s*(the\s+)?(song|track|gaana|gana|गाना)?\s*/i,'');
-  query=query.replace(/\s+(ka|ki|ke)?\s*(song|track|gaana|gana)?\s*(play karo|play|bajao|chalao|lagao|suna do|sunao|प्ले करो|प्ले|बजाओ|चलाओ|लगाओ)$/i,'').trim();
-  query=query.replace(/^(mujhe|mere liye)\s+/i,'').replace(/\s+(please|plz)$/i,'').trim();
-  if(!query||query===original)query=original.replace(/^(hey )?vibex[ ,]*/i,'').replace(/\b(play|please|karo|bajao|chalao|lagao|song|track|gaana|gana|the)\b/gi,' ').trim();
-  const match=findVoiceSong(query);
-  if(match){playSong(match.index);reply(`${match.song.name} chala rahi hoon, Kaushal.`,`Playing ${match.song.name} by ${match.song.artist}.`);return;}
-  $('#search').value=query;switchPage('search');reply(`${query||'Ye song'} tumhari uploaded library mein nahi mila.`,`I couldn't find ${query||'that song'} in your uploaded library.`);
+async function runVoiceCommand(raw){
+  const original=String(raw||'').trim();if(!original)return;
+  assistantStatus.textContent='Understanding you…';
+  assistantMessage.textContent='Let me understand that…';
+  assistantMic.querySelector('b').textContent='Thinking…';
+  try{
+    const response=await fetch(VIBEX_AI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:original,language:/[\u0900-\u097f]/.test(original)?'Hindi':'auto',songs:songs.slice(0,250).map((song,index)=>({index,title:song.name,artist:song.artist,album:song.album})),player:{current:current>=0?songs[current]?.name:null,paused:audio.paused,volume:audio.volume}})});
+    if(!response.ok)throw new Error(response.status===404?'AI backend is not deployed yet.':'AI service could not respond.');
+    const data=await response.json();
+    const action=data.action||'chat';
+    if(action==='play'){
+      const match=findVoiceSong(data.query||original);
+      if(match){playSong(match.index);assistantSay(data.reply||`Playing ${match.song.name}.`);}
+      else{assistantSay(data.reply||`I couldn't find ${data.query||'that song'} in your uploaded library.`);}
+    }else if(action==='pause'){audio.pause();$('#play').textContent='▶';assistantSay(data.reply||'Music paused.');}
+    else if(action==='resume'){audio.play().then(()=>$('#play').textContent='Ⅱ').catch(()=>{});assistantSay(data.reply||'Resuming your music.');}
+    else if(action==='next'){playNextInQueue();assistantSay(data.reply||'Playing the next song.');}
+    else if(action==='previous'){if(songs.length)playSong((current-1+songs.length)%songs.length);assistantSay(data.reply||'Playing the previous song.');}
+    else if(action==='volume_up'){audio.volume=Math.min(1,audio.volume+.15);$('#volume').value=audio.volume;assistantSay(data.reply||'Volume increased.');}
+    else if(action==='volume_down'){audio.volume=Math.max(0,audio.volume-.15);$('#volume').value=audio.volume;assistantSay(data.reply||'Volume decreased.');}
+    else assistantSay(data.reply||'I’m here. Tell me what you’d like to do.');
+  }catch(error){
+    assistantStatus.textContent='AI setup required';
+    assistantSay(error.message.includes('not deployed')?'VIBEX ka AI brain abhi connect nahi hua. Cloudflare Worker deploy karke Gemini API key add karni hogi.':'AI se connection nahi ho paaya. Internet aur Cloudflare Worker setup check karo.');
+  }finally{assistantMic.querySelector('b').textContent='Listening for you';assistantStatus.textContent='Ready';if(autoListenAfterGreeting&&assistantOverlay.classList.contains('open'))setTimeout(()=>{if(!assistantListening)startVoiceListening(recognitionLang);},600);}
 }
 function startVoiceListening(lang){
   const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -497,7 +505,7 @@ function startVoiceListening(lang){
   recognitionLang=lang||recognitionLang||'hi-IN';vibexRecognition=new Recognition();vibexRecognition.lang=recognitionLang;vibexRecognition.interimResults=true;vibexRecognition.continuous=false;
   let gotFinal=false;
   vibexRecognition.onstart=()=>{assistantListening=true;assistantMic.classList.add('listening');assistantMic.querySelector('b').textContent='Listening…';assistantStatus.textContent=`Listening · ${recognitionLang==='hi-IN'?'Hindi':'English'}`;assistantMessage.textContent=recognitionLang==='hi-IN'?'Haan Kaushal, boliye…':'I’m listening, Kaushal…';};
-  vibexRecognition.onresult=event=>{let transcript='';for(let i=event.resultIndex;i<event.results.length;i++)transcript+=event.results[i][0].transcript;assistantMessage.textContent=transcript;if(event.results[event.results.length-1].isFinal){gotFinal=true;runVoiceCommand(transcript);}};
+  vibexRecognition.onresult=event=>{let transcript='';for(let i=event.resultIndex;i<event.results.length;i++)transcript+=event.results[i][0].transcript;if(event.results[event.results.length-1].isFinal){gotFinal=true;runVoiceCommand(transcript);}};
   vibexRecognition.onerror=event=>{assistantStatus.textContent=event.error==='not-allowed'?'Allow microphone permission once in Chrome':'Could not hear clearly';if(event.error==='not-allowed')assistantMessage.textContent='Chrome site settings mein microphone ko Allow karna zaroori hai.';};
   vibexRecognition.onend=()=>{assistantListening=false;assistantMic.classList.remove('listening');assistantMic.querySelector('b').textContent='Listening for you';if(!gotFinal&&autoListenAfterGreeting&&assistantOverlay.classList.contains('open')){const nextLang=recognitionLang==='hi-IN'?'en-IN':'hi-IN';recognitionLang=nextLang;setTimeout(()=>{if(!assistantListening&&assistantOverlay.classList.contains('open'))startVoiceListening(nextLang);},350);}};
   try{vibexRecognition.start();}catch(_e){assistantStatus.textContent='Microphone needs permission or a tap';assistantMessage.textContent='Please allow microphone access in Chrome. If automatic listening is blocked, tap the microphone once.';}
