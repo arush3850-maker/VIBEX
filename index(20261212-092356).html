@@ -1,0 +1,579 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta name="google-site-verification" content="jrFsbPjm4fnhzvERsxAkD-zTfXMj4zBxzWD18H_kNGE" />
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080b08"><link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon" href="/icons/icon-192.png"><meta name="description" content="VIBEX — your personal music universe. Explore albums, discover songs and listen anywhere."><title>VIBEX 2.0 — Your Music Universe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050e2b;--bg2:#081438;--panel:#101b3b;--panel2:#17234a;--line:#29345e;--muted:#929bb8;--white:#f7f8ff;--red:#f02c49;--purple:#6d42d9;--pink:#c24bce;--glow:rgba(107,65,215,.35)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% 0%,#21194b 0,transparent 34%),var(--bg);color:var(--white);font-family:'DM Sans',sans-serif;min-height:100vh}button,input{font:inherit}button{cursor:pointer;border:0;color:inherit}.app{min-height:100vh;padding-bottom:130px}.sidebar{display:none}main{width:min(1180px,100%);margin:auto;padding:20px 22px 38px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:22px}.brand{font:800 27px 'Space Grotesk';letter-spacing:1.4px}.brand span{color:#d46cf0}.top-actions{display:flex;align-items:center;gap:10px}.greet{font-size:13px;color:#d7dcf2}.greet strong{display:block;color:white;font-size:18px;margin-top:3px}.profile{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#f15f9b,#7144dd);font-weight:800}.auth-btn{background:#1b2851;border:1px solid #3b4774;border-radius:24px;padding:10px 15px;font-size:12px;font-weight:700}.searchbar{display:flex;align-items:center;gap:10px;padding:13px 16px;border-radius:14px;background:linear-gradient(110deg,#1b2549,#302054);border:1px solid #45416d;margin:18px 0 24px}.searchbar input{width:100%;background:none;border:0;outline:0;color:white;font-size:14px}.searchbar input::placeholder{color:#a8abc0}.search-icon{font-size:20px;color:#d9d9ef}.page-panel{display:none;animation:pageIn .38s cubic-bezier(.2,.8,.2,1)}.page-panel.active{display:block}@keyframes pageIn{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}.chip-row{display:flex;gap:10px;overflow:auto;padding:2px 0 18px;scrollbar-width:none}.chip-row::-webkit-scrollbar{display:none}.chip{white-space:nowrap;padding:11px 19px;border:1px solid #3a4168;background:#0b1535;border-radius:25px;font-size:13px;font-weight:700;color:#e4e6f4}.chip.active{background:#fff;color:#11172e;border-color:white}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:30px 0 15px}.section-head h2{font:600 clamp(21px,3vw,29px) 'Space Grotesk';margin:0;letter-spacing:-.6px}.sub{font-size:12px;color:var(--muted);margin-top:5px}.textbtn{background:#101a3c;border:1px solid #414b77;border-radius:24px;padding:9px 15px;font-size:12px;font-weight:700}.hero{min-height:205px;border:1px solid #55428b;border-radius:22px;padding:25px;display:flex;align-items:center;justify-content:space-between;overflow:hidden;position:relative;background:radial-gradient(ellipse at 82% 42%,#7c3fd5 0,transparent 38%),linear-gradient(115deg,#181d4b,#321b58 75%,#4c2369);box-shadow:0 15px 45px #02071980}.hero:after{content:'';position:absolute;width:230px;height:230px;border:1px solid #ffffff35;border-radius:50%;right:8%;top:-18px;box-shadow:0 0 0 25px #ffffff0b,0 0 0 52px #ffffff08}.hero-copy{position:relative;z-index:1;max-width:540px}.eyebrow{font-size:10px;letter-spacing:2.5px;color:#e9b8ff;font-weight:800}.hero h1{font:700 clamp(31px,5vw,49px)/1.04 'Space Grotesk';margin:10px 0}.hero p{font-size:13px;color:#d5d0ec;line-height:1.6;max-width:390px;margin:0}.hero-cta{background:#fff;color:#151332;padding:11px 18px;border-radius:24px;font-size:12px;font-weight:800;margin-top:14px}.vinyl{position:relative;z-index:1;width:155px;height:155px;border-radius:50%;flex-shrink:0;margin-right:7%;background:repeating-radial-gradient(circle,#101629 0 3px,#29304b 4px 5px);border:7px solid #303052;box-shadow:0 16px 38px #0008;display:grid;place-items:center;animation:spin 18s linear infinite}.vinyl:after{content:'V';display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#ff8ad2,#6947d8);font:800 25px 'Space Grotesk';color:white}@keyframes spin{to{transform:rotate(360deg)}}.hscroll{display:flex;gap:14px;overflow:auto;padding:2px 0 12px;scroll-snap-type:x mandatory;scrollbar-width:none}.hscroll::-webkit-scrollbar{display:none}.music-card{flex:0 0 172px;scroll-snap-align:start;text-align:left;background:none;padding:0;min-width:0}.art{height:172px;border-radius:15px;overflow:hidden;position:relative;display:flex;align-items:end;padding:13px;background:linear-gradient(145deg,#7533b8,#e24e87 55%,#171b4d);box-shadow:inset 0 0 0 1px #ffffff20}.art:before{content:'';position:absolute;width:135px;height:135px;border:1px solid #ffffff55;border-radius:50%;right:-22px;top:-20px;box-shadow:0 0 0 15px #ffffff10,0 0 0 30px #ffffff0b}.art:after{content:'♫';position:absolute;right:12px;top:18px;font-size:56px;color:#ffffffa8;transform:rotate(12deg)}.art b{position:relative;z-index:1;font:700 21px 'Space Grotesk';text-shadow:0 2px 12px #0008}.music-card:nth-child(2) .art{background:linear-gradient(145deg,#e0a52f,#a52d62 60%,#201849)}.music-card:nth-child(3) .art{background:linear-gradient(145deg,#236c83,#4034a4 60%,#171b4d)}.music-card:nth-child(4) .art{background:linear-gradient(145deg,#be4a58,#4c286f 60%,#101b3b)}.music-card:nth-child(5) .art{background:linear-gradient(145deg,#287b54,#1a3e65 60%,#101b3b)}.music-card strong{display:block;font-size:14px;line-height:1.35;margin-top:10px}.music-card small{display:block;color:var(--muted);font-size:11px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.moods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.mood{height:112px;border-radius:15px;padding:15px;display:flex;align-items:start;justify-content:space-between;overflow:hidden;position:relative;text-align:left;font-size:15px;font-weight:800}.mood:after{content:'♫';font-size:52px;opacity:.55;align-self:end;transform:rotate(-12deg)}.mood:nth-child(1){background:linear-gradient(120deg,#285b68,#1d355d)}.mood:nth-child(2){background:linear-gradient(120deg,#8d5b20,#44304e)}.mood:nth-child(3){background:linear-gradient(120deg,#8a2949,#3c245e)}.mood:nth-child(4){background:linear-gradient(120deg,#276a4a,#153f54)}.mood:nth-child(5){background:linear-gradient(120deg,#7a3e99,#34245e)}.mood:nth-child(6){background:linear-gradient(120deg,#244e8a,#18264f)}.album-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:13px}.album-card{background:linear-gradient(145deg,#442c82,#192449 78%);border:1px solid #42436d;border-radius:15px;padding:15px;text-align:left;min-height:145px;display:flex;flex-direction:column;justify-content:end;position:relative;overflow:hidden}.album-card:before{content:'♫';position:absolute;right:12px;top:10px;font-size:47px;color:#ffffff38}.album-card strong{font:700 14px 'Space Grotesk';overflow-wrap:anywhere;position:relative}.album-card small{color:#c2c4db;font-size:10px;margin-top:6px;position:relative}.tracklist{background:#0d1838;border:1px solid #26365f;border-radius:17px;overflow:hidden}.track{display:grid;grid-template-columns:42px 1fr auto auto;align-items:center;gap:12px;padding:11px 14px;border-bottom:1px solid #202e52}.track:last-child{border:0}.track:hover{background:#17234b}.cover{width:42px;height:42px;border-radius:9px;background:linear-gradient(135deg,#d24a94,#4d3caa);display:grid;place-items:center;font-size:18px}.trackname{font-size:13px;font-weight:700}.artist{font-size:11px;color:var(--muted);margin-top:3px}.duration{font-size:11px;color:#9da7c6}.track-actions{display:flex;gap:2px}.mini{background:none;color:#b8bfd7;font-size:16px;padding:6px}.empty{text-align:center;padding:28px;color:#9ba5c4;font-size:13px;line-height:1.6}.uploadbox{border:1px dashed #53608a;border-radius:17px;padding:20px;display:flex;align-items:center;justify-content:space-between;gap:14px;background:#0d1838}.uploadbox strong{font:700 14px 'Space Grotesk'}.uploadbox p{color:var(--muted);font-size:11px;line-height:1.5}.uploadbox button{background:var(--red);padding:11px 16px;border-radius:22px;font-size:11px;font-weight:800}.cloud-status{font-size:11px;color:#b5e5c6;margin-top:8px;min-height:16px}.playlist-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px}.playlist-card{background:#111d40;border:1px solid #35416b;border-radius:14px;padding:14px;text-align:left;min-height:75px}.playlist-card strong{display:block;font:600 13px 'Space Grotesk'}.playlist-card small{display:block;color:var(--muted);font-size:10px;margin-top:6px}.upgrade-hero{border-radius:23px;padding:28px;background:radial-gradient(circle at 90% 15%,#d44bc4 0,transparent 35%),linear-gradient(125deg,#3d2484,#151d50 65%,#8d285f);border:1px solid #7148a7}.upgrade-hero h1{font:700 35px 'Space Grotesk';margin:10px 0}.upgrade-hero p{color:#e1d8f4;line-height:1.6;font-size:13px;max-width:480px}.upgrade-hero button{background:white;color:#211344;padding:12px 18px;border-radius:24px;font-weight:800;margin-top:12px}.benefits{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px}.benefit{background:#111c3d;border:1px solid #2c3a63;border-radius:15px;padding:17px}.benefit b{display:block;margin:8px 0 5px}.benefit small{color:var(--muted);line-height:1.5}.mobile-nav{position:fixed;z-index:10;bottom:0;left:0;right:0;display:flex;justify-content:space-around;align-items:center;padding:10px 8px calc(10px + env(safe-area-inset-bottom));background:#050d27f5;border-top:1px solid #29345b;backdrop-filter:blur(18px)}.mobile-nav button{background:none;color:#858eaa;font-size:11px;display:grid;gap:4px;justify-items:center;min-width:58px}.mobile-nav button .navico{font-size:22px;line-height:1}.mobile-nav button.active{color:var(--red)}.player{position:fixed;z-index:9;bottom:66px;left:12px;right:12px;min-height:66px;border-radius:15px;background:#17234aee;border:1px solid #3b4770;backdrop-filter:blur(18px);display:grid;grid-template-columns:1fr auto;align-items:center;padding:8px 12px;box-shadow:0 8px 30px #0007}.now{display:flex;align-items:center;gap:10px;min-width:0}.now .cover{width:42px;height:42px;flex-shrink:0}.nowtext{min-width:0}.nowtext .trackname,.nowtext .artist{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.controls{display:flex;align-items:center;gap:12px}.controls button{background:none;color:#e2e6f7;font-size:17px}.controls .play{width:37px;height:37px;border-radius:50%;background:var(--red);font-size:14px}.progress{grid-column:1/3;display:flex;align-items:center;gap:8px;margin-top:5px}.progress span{font-size:9px;color:#aab2cc}.progress input{width:100%;accent-color:var(--red);height:3px}.volume{display:none}.auth-modal{position:fixed;inset:0;background:#020616d9;display:none;place-items:center;padding:18px;z-index:30}.auth-modal.open{display:grid}.auth-card{width:min(420px,100%);background:#111d40;border:1px solid #45517c;border-radius:20px;padding:24px;box-shadow:0 25px 80px #000b}.auth-card h2{font:700 24px 'Space Grotesk';margin:0 0 8px}.auth-card p{font-size:12px;color:var(--muted);line-height:1.6}.auth-card label{display:block;font-size:12px;color:#d0d5e9;margin:15px 0 6px}.auth-card input{width:100%;background:#081432;border:1px solid #3c4a74;border-radius:10px;padding:12px;color:white;outline:none}.auth-row{display:flex;gap:9px;margin-top:18px}.auth-row button{flex:1;padding:12px;border-radius:22px;font-weight:800}.auth-primary{background:var(--red);color:white}.auth-secondary{background:#28365f;color:white}.auth-close{float:right;background:none;color:#aaa;font-size:22px}.auth-message{min-height:18px;color:#b7e8c7;font-size:12px;margin-top:12px}
+@media(min-width:900px){.app{padding-bottom:110px}.sidebar{display:block;position:fixed;left:0;top:0;bottom:0;width:220px;padding:28px 18px;background:#07112e;border-right:1px solid #24345d}.sidebar .brand{margin:4px 8px 38px}.side-label{font-size:10px;letter-spacing:2px;color:#7782a5;margin:24px 10px 10px}.side-nav button{display:flex;align-items:center;gap:12px;width:100%;padding:13px;border-radius:12px;background:none;color:#aeb7d2;text-align:left;margin:4px 0}.side-nav button.active,.side-nav button:hover{background:#19264d;color:white}.side-nav button.active span{color:var(--red)}main{margin-left:220px;width:calc(100% - 220px);padding:28px clamp(24px,4vw,60px) 50px}.mobile-nav{display:none}.player{left:245px;right:25px;bottom:16px;grid-template-columns:1fr 1fr 1fr;min-height:76px}.progress{grid-column:2;grid-row:2}.controls{grid-column:2;grid-row:1;justify-content:center}.volume{display:flex;justify-content:flex-end;align-items:center;gap:8px}.volume input{width:90px;accent-color:var(--red)}.now{grid-column:1;grid-row:1/3}.benefits{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:480px){main{padding:17px 15px 35px}.brand{font-size:24px}.greet{font-size:11px}.greet strong{font-size:15px}.auth-btn{padding:9px 11px}.hero{min-height:190px;padding:19px}.vinyl{width:94px;height:94px;border-width:5px;margin-right:0}.vinyl:after{width:34px;height:34px;font-size:17px}.hero h1{font-size:32px}.hero p{font-size:11px;max-width:250px}.music-card{flex-basis:145px}.art{height:145px}.track{grid-template-columns:38px 1fr auto;gap:9px;padding:10px}.duration{display:none}.track-actions .mini{padding:4px;font-size:14px}.uploadbox{align-items:flex-start;flex-direction:column}.uploadbox button{align-self:flex-end}.benefits{grid-template-columns:repeat(2,1fr)}}
+
+/* VIBEX 2.1 — collection navigation, lyrics and touch-first playback */
+.category-browser{margin:8px 0 22px}.category-browser-head h2{font:700 20px 'Space Grotesk';margin:0}.category-pills{display:flex;gap:9px;overflow:auto;padding:12px 0 4px;scrollbar-width:none}.category-pills::-webkit-scrollbar{display:none}.category-pill{white-space:nowrap;display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:24px;background:#102117;border:1px solid #2c5838;color:#e1f7e6;font-size:12px;font-weight:700}.category-pill small{color:#8ab796;font-size:10px}.category-pill:active{background:#1b6635}
+
+.collection-panel{min-height:55vh}
+.back-collection{background:#1b2b1e;border:1px solid #31583a;color:#dfffe4;border-radius:24px;padding:10px 16px;font-weight:700;margin:2px 0 18px}
+.collection-hero{display:flex;align-items:center;gap:22px;padding:24px;border-radius:22px;background:radial-gradient(circle at 85% 15%,#1d6638 0,transparent 42%),linear-gradient(120deg,#102719,#08130d);border:1px solid #285a36;min-height:190px;overflow:hidden;animation:collectionEnter .48s cubic-bezier(.2,.8,.2,1) both}
+@keyframes collectionEnter{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.collection-art{width:142px;height:142px;flex:0 0 142px;border-radius:16px;display:grid;place-items:center;font-size:62px;background:linear-gradient(145deg,#1ed760,#0b4324 65%,#06190d);box-shadow:0 16px 35px #0008}
+.collection-meta h1{font:800 clamp(30px,5vw,52px)/1.04 'Space Grotesk';margin:8px 0}.collection-meta p{color:#c2d7c8;font-size:13px;margin:0 0 14px}.collection-play{background:#1ed760;color:#06180c;border-radius:24px;padding:12px 20px;font-weight:900}
+.collection-list-head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:26px 0 13px}.collection-list-head h2{font:700 23px 'Space Grotesk';margin:0}.collection-list-head>span{color:#8fa996;font-size:11px}
+.collection-tracklist .track{grid-template-columns:42px minmax(0,1fr) auto auto;cursor:pointer;min-height:64px;transition:background .18s,transform .18s}.collection-tracklist .track:active{background:#1d3b27;transform:scale(.995)}
+.track{cursor:pointer;transition:background .18s}.track:active{background:#1b3b27}.track .track-main{min-width:0}
+.lyrics-panel{position:fixed;z-index:25;inset:auto 14px 145px auto;width:min(390px,calc(100vw - 28px));max-height:min(62vh,540px);display:none;flex-direction:column;background:#07130b;border:1px solid #2d6940;border-radius:20px;box-shadow:0 22px 70px #000b;overflow:hidden}.lyrics-panel.open{display:flex;animation:collectionEnter .25s ease both}.lyrics-head{display:flex;justify-content:space-between;align-items:center;padding:15px 17px;border-bottom:1px solid #23452c}.lyrics-head strong,.lyrics-head small{display:block}.lyrics-head small{color:#91ad98;font-size:11px;margin-top:4px}.lyrics-head button{background:none;color:#d8f5df;font-size:25px}.lyrics-body{overflow:auto;padding:22px 17px;scrollbar-width:thin}.lyrics-line{padding:8px 4px;color:#7f9885;font:600 17px/1.45 'Space Grotesk';transition:all .2s}.lyrics-line.active{color:#1ed760;font-size:21px;transform:scale(1.02);text-shadow:0 0 22px #1ed76055}.lyrics-empty{color:#91ad98;text-align:center;padding:35px 12px;font-size:13px;line-height:1.6}
+.player .now{min-width:0}.player .nowtext{min-width:0}.player .progress input{cursor:pointer;min-height:18px;touch-action:pan-y;accent-color:#1ed760}.player .controls .play{background:#1ed760;color:#07130b}
+@media(max-width:600px){.collection-hero{align-items:flex-start;gap:14px;padding:16px;min-height:150px}.collection-art{width:94px;height:94px;flex-basis:94px;font-size:42px}.collection-meta h1{font-size:27px}.collection-meta p{font-size:11px}.collection-list-head{align-items:flex-start;flex-direction:column}.collection-list-head>span{font-size:10px}.collection-tracklist .track{grid-template-columns:38px minmax(0,1fr) auto;gap:9px;padding:10px}.collection-tracklist .duration{display:none}.lyrics-panel{left:10px;right:10px;bottom:145px;width:auto;max-height:55vh}.lyrics-line{font-size:16px}.lyrics-line.active{font-size:20px}}
+
+.queue-panel{position:fixed;z-index:26;right:14px;bottom:145px;width:min(390px,calc(100vw - 28px));max-height:55vh;display:none;flex-direction:column;background:#101810;border:1px solid #38513b;border-radius:18px;box-shadow:0 22px 70px #000b;overflow:hidden}.queue-panel.open{display:flex}.queue-head{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid #2b3c2d}.queue-head strong,.queue-head small{display:block}.queue-head small{color:#9eaa9f;font-size:11px;margin-top:4px}.queue-head button{background:none;color:#dce9de;font-size:24px}.queue-list{overflow:auto;padding:7px 12px}.queue-item{display:grid;grid-template-columns:28px 1fr auto auto;align-items:center;gap:8px;padding:9px;border-bottom:1px solid #263327}.queue-item.current{background:#1b2b1d;border-radius:10px}.queue-item button{background:none;color:#cbd8cd;padding:6px}.queue-item small{display:block;color:#9eaa9f;font-size:10px;margin-top:3px}.queue-actions{display:flex;gap:8px;padding:10px}.queue-actions button,.lyrics-editor-actions button{background:#1d2a20;border:1px solid #3a4b3d;border-radius:20px;padding:9px 12px;font-size:11px}.queue-actions button:last-child,.lyrics-editor-actions button:last-child{background:#1ed760;color:#061009;border-color:#1ed760}.lyrics-editor{position:fixed;z-index:35;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:16px}.lyrics-editor.open{display:flex}.lyrics-editor-card{width:min(520px,100%);background:#111a12;border:1px solid #3b523d;border-radius:18px;padding:15px;box-shadow:0 22px 70px #000b}.lyrics-editor-card textarea{width:100%;margin:14px 0;background:#080d09;color:#eaf3eb;border:1px solid #3b4c3d;border-radius:12px;padding:12px;resize:vertical;font:13px/1.6 monospace}.lyrics-editor-actions{display:flex;justify-content:flex-end;gap:8px;margin-bottom:10px}.lyrics-editor-card>small{color:#9eaa9f;font-size:10px;line-height:1.5}.artist-card{background:linear-gradient(145deg,#203c27,#101711);border:1px solid #304434;border-radius:16px;padding:16px;min-height:110px;text-align:left}.artist-avatar{width:43px;height:43px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#b8ffca,#1ed760);color:#061009;font-weight:800;margin-bottom:10px}.artist-card strong{display:block;font:700 14px 'Space Grotesk'}.artist-card small{display:block;color:#aab7ac;margin-top:5px;font-size:10px}
+@media(max-width:600px){.queue-panel{left:10px;right:10px;bottom:145px;width:auto;max-height:52vh}.lyrics-editor-card{max-height:85vh;overflow:auto}}
+
+.voice-launch{display:flex;align-items:center;gap:6px;background:linear-gradient(120deg,#1ed760,#91f7ad);color:#061009;border-radius:22px;padding:9px 12px;font-size:12px;font-weight:800;white-space:nowrap;box-shadow:0 6px 18px #1ed76030}.assistant-overlay{position:fixed;inset:0;z-index:45;background:#020702d9;backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;padding:18px}.assistant-overlay.open{display:flex}.assistant-card{width:min(430px,100%);background:radial-gradient(circle at 50% 0%,#21472c 0,transparent 43%),#101811;border:1px solid #426047;border-radius:25px;padding:20px;box-shadow:0 25px 90px #000c;text-align:center}.assistant-top{display:flex;align-items:center;text-align:left;gap:12px}.assistant-orb{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#d4ffe0,#1ed760);color:#07120a;font:800 22px 'Space Grotesk';box-shadow:0 0 28px #1ed76055}.assistant-top strong,.assistant-top small{display:block}.assistant-top strong{font:700 16px 'Space Grotesk';letter-spacing:1px}.assistant-top small{color:#a9b8aa;font-size:11px;margin-top:4px}.assistant-top #assistantClose{margin-left:auto;background:none;color:#eaf4eb;font-size:27px}.assistant-message{min-height:78px;display:grid;place-items:center;padding:22px 8px;color:#edf8ee;font:600 17px/1.5 'Space Grotesk'}.assistant-mic{width:112px;height:112px;border-radius:50%;margin:5px auto 17px;background:radial-gradient(circle,#baffca,#1ed760 65%,#087b37);color:#061009;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-shadow:0 0 0 10px #1ed76018,0 0 45px #1ed76045}.assistant-mic span{font-size:30px}.assistant-mic b{font-size:11px}.assistant-mic.listening{animation:assistantPulse 1.1s infinite;box-shadow:0 0 0 13px #1ed76020,0 0 55px #1ed76088}@keyframes assistantPulse{50%{transform:scale(1.06)}}.assistant-input-row{display:flex;gap:8px}.assistant-input-row input{min-width:0;flex:1;background:#080e09;color:#f4fff5;border:1px solid #3a503d;border-radius:22px;padding:12px 14px;outline:none;font-size:12px}.assistant-input-row button{background:#1ed760;color:#061009;border-radius:22px;padding:0 16px;font-size:12px;font-weight:800}.assistant-hint{display:block;color:#91a493;font-size:10px;margin-top:13px;line-height:1.5}
+@media(max-width:600px){.top-actions{gap:6px}.voice-launch{padding:9px 10px}.voice-launch span{display:none}.assistant-card{padding:17px}}
+</style><style id="vibex-2-theme">
+:root{--bg:#080b08;--bg2:#101510;--panel:#151b16;--panel2:#202920;--line:#2c382d;--muted:#a0aaa0;--white:#f5f7f4;--red:#1ed760;--purple:#1ed760;--pink:#a7f3b8;--glow:rgba(30,215,96,.22);--lime:#1ed760;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:18px}body{background:radial-gradient(ellipse at 75% -10%,rgba(30,215,96,.13),transparent 34%),linear-gradient(180deg,#0b100c 0%,#080b08 55%,#050705 100%);color:var(--white);font-family:'DM Sans',system-ui,sans-serif}button{transition:background .2s ease,color .2s ease,transform .2s ease,border-color .2s ease}button:active{transform:scale(.97)}.app{padding-bottom:145px}.brand{font-family:'Space Grotesk',sans-serif;letter-spacing:1.8px;font-size:28px}.brand span{color:#1ed760}.topbar{margin-bottom:18px}.greet{color:#aab4aa}.greet strong{font-size:17px}.profile{background:linear-gradient(145deg,#1ed760,#087b37);color:#061009;box-shadow:0 0 25px rgba(30,215,96,.2)}.auth-btn{background:#172019;border:1px solid #344438;color:#e9f4eb;border-radius:999px}.auth-btn:hover{border-color:#1ed760}.searchbar{background:#fff;color:#111;border:0;border-radius:999px;padding:13px 18px;box-shadow:0 8px 24px #0003}.searchbar input{color:#111;font-size:14px}.searchbar input::placeholder{color:#687168}.search-icon{color:#18221a}.chip-row{gap:8px}.chip{background:#202820;border:1px solid #344136;color:#e8eee8;border-radius:999px;padding:10px 17px}.chip.active{background:#1ed760;color:#061009;border-color:#1ed760}.section-head{margin:29px 0 14px}.section-head h2{font-family:'Space Grotesk';font-size:clamp(21px,3vw,28px);letter-spacing:-.8px}.sub{color:#9ca99e}.textbtn{background:transparent;border:1px solid #3a493c;color:#dce7dd;border-radius:999px}.textbtn:hover{border-color:#1ed760;color:#1ed760}.hero{min-height:225px;border:0;border-radius:22px;padding:27px;background:radial-gradient(circle at 80% 45%,rgba(30,215,96,.28),transparent 31%),linear-gradient(112deg,#142219,#0d1710 62%,#102d1a);box-shadow:0 18px 55px #0008,inset 0 0 0 1px #ffffff0d}.eyebrow{color:#8cf0ad;letter-spacing:2.3px}.hero h1{font-size:clamp(32px,5vw,50px);letter-spacing:-1.5px}.hero p{color:#c3d0c5}.hero-cta{background:#1ed760;color:#061009;border-radius:999px;padding:12px 20px;box-shadow:0 8px 22px #1ed76022}.hero-cta:hover{background:#5bea8b}.vinyl{background:repeating-radial-gradient(circle,#080b08 0 3px,#27332a 4px 5px);border:7px solid #26372a;box-shadow:0 16px 38px #0009}.vinyl:after{background:linear-gradient(135deg,#b8ffca,#1ed760);color:#061009}.music-card{flex-basis:168px}.art{border-radius:14px;background:linear-gradient(145deg,#1ed760,#07552b 60%,#102016);box-shadow:inset 0 0 0 1px #ffffff1c,0 8px 22px #0004}.art:before{border-color:#ffffff42}.art:after{color:#ffffff8c}.music-card:nth-child(2) .art{background:linear-gradient(145deg,#a5e6b5,#236a3b 60%,#102016)}.music-card:nth-child(3) .art{background:linear-gradient(145deg,#6bd5a0,#14634d 60%,#101b14)}.music-card:nth-child(4) .art{background:linear-gradient(145deg,#b4c98d,#4b682d 60%,#101b14)}.music-card:nth-child(5) .art{background:linear-gradient(145deg,#72b5a0,#1b5544 60%,#101b14)}.music-card strong{font-size:14px}.music-card small{color:#9eaa9f}.mood{border-radius:16px;border:1px solid #ffffff12;box-shadow:inset 0 0 0 1px #ffffff08}.mood:nth-child(1){background:linear-gradient(120deg,#1c6840,#173d29)}.mood:nth-child(2){background:linear-gradient(120deg,#78652b,#3a3820)}.mood:nth-child(3){background:linear-gradient(120deg,#78503d,#402b24)}.mood:nth-child(4){background:linear-gradient(120deg,#26764a,#173e2a)}.mood:nth-child(5){background:linear-gradient(120deg,#426b52,#263e2d)}.mood:nth-child(6){background:linear-gradient(120deg,#285f73,#173a42)}.album-card{background:linear-gradient(145deg,#1b3823,#101711 78%);border:1px solid #304434;border-radius:16px}.album-card:before{color:#8ee9a744}.album-card small{color:#b0beb2}.tracklist{background:#101610;border:1px solid #2b382c;border-radius:17px}.track{border-bottom:1px solid #202a21;padding:12px 14px}.track:hover{background:#1b281d}.cover{background:linear-gradient(135deg,#1ed760,#0c6330);color:#061009}.trackname{font-size:13px}.artist,.duration{color:#9eaa9f}.mini{color:#c1cec3}.mini:hover{color:#1ed760}.empty{color:#a1ada2}.uploadbox{background:#101810;border:1px dashed #55735a;border-radius:18px}.uploadbox button{background:#1ed760;color:#061009;border-radius:999px}.cloud-status{color:#8fe7a7}.playlist-card{background:#151f16;border:1px solid #304333;border-radius:15px}.playlist-card:hover{border-color:#1ed760}.upgrade-hero{background:radial-gradient(circle at 90% 15%,rgba(30,215,96,.32),transparent 35%),linear-gradient(125deg,#173d24,#101a12 65%,#183d24);border:1px solid #315b3a}.upgrade-hero button{background:#1ed760;color:#061009;border-radius:999px}.benefit{background:#141d15;border:1px solid #2b3a2d;border-radius:16px}.benefit small{color:#a4b0a5}.mobile-nav{z-index:20;justify-content:space-around;gap:0;padding:9px 3px calc(9px + env(safe-area-inset-bottom));background:rgba(8,12,9,.94);border-top:1px solid #29352b;backdrop-filter:blur(22px);box-shadow:0 -8px 30px #0005}.mobile-nav button{min-width:0;flex:1;color:#879389;font-size:10px;font-weight:600;gap:4px}.mobile-nav button .navico{font-size:20px}.mobile-nav button.active{color:#1ed760}.player{z-index:19;bottom:76px;background:rgba(29,42,31,.96);border:1px solid #3a4c3c;border-radius:14px;backdrop-filter:blur(20px);box-shadow:0 10px 35px #0009}.controls{gap:10px}.controls button{color:#dce9de}.controls .play{background:#1ed760;color:#061009;width:39px;height:39px}.controls .mode-btn{font-size:18px;color:#94a396}.controls .mode-btn.active{color:#1ed760}.progress input,.volume input{accent-color:#1ed760}.progress span{color:#b4c0b5}.auth-modal{background:#020502dc;backdrop-filter:blur(8px)}.auth-card{background:#141e15;border:1px solid #3b4c3c;border-radius:22px}.auth-card label{color:#d5e0d6}.auth-card input{background:#0b120c;border:1px solid #354638}.auth-primary{background:#1ed760;color:#061009}.auth-secondary{background:#28372a;color:#edf5ee}.auth-message{color:#9ae9ad}.page-panel.active{animation:pageIn .28s ease-out}.queue-panel{background:#101610;border-color:#344638}.artist-card:hover{border-color:#1ed760}.lyrics-editor-card{background:#141e15;border-color:#3b4c3c}
+@media(min-width:900px){.app{padding-bottom:120px}.sidebar{background:#080d09;border-right:1px solid #253327}.sidebar .brand{margin-bottom:38px}.side-label{color:#849287}.side-nav button{color:#aab7ac;border-radius:12px}.side-nav button.active,.side-nav button:hover{background:#1b291d;color:#fff}.side-nav button.active span{color:#1ed760}.player{left:245px;right:25px;bottom:16px;background:rgba(25,38,27,.97)}main{padding-top:28px}}
+@media(max-width:520px){main{padding:15px 14px 28px}.brand{font-size:24px}.topbar{gap:8px}.greet{font-size:10px}.greet strong{font-size:14px}.auth-btn{padding:9px 10px;font-size:11px}.hero{min-height:190px;padding:19px}.hero h1{font-size:31px}.hero p{font-size:11px;max-width:225px}.vinyl{width:82px;height:82px;margin-right:0;border-width:5px}.vinyl:after{width:31px;height:31px;font-size:15px}.music-card{flex-basis:142px}.art{height:142px}.mood{height:98px;padding:12px;font-size:13px}.album-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.album-card{min-height:125px}.track{grid-template-columns:38px minmax(0,1fr) auto;gap:8px;padding:9px}.track-actions .mini{padding:4px}.player{left:8px;right:8px;bottom:70px;min-height:64px;padding:7px 9px;grid-template-columns:minmax(0,1fr) auto}.player .now .cover{width:38px;height:38px}.now{gap:8px}.controls{gap:6px}.controls button{font-size:15px}.controls .play{width:34px;height:34px}.controls .mode-btn{display:none}.progress{margin-top:4px}.mobile-nav button{font-size:9px}.mobile-nav button .navico{font-size:18px}.app{padding-bottom:142px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head><body><div class="app"><aside class="sidebar"><div class="brand">VIBE<span>X</span></div><div class="side-label">DISCOVER</div><nav class="side-nav"><button class="active" data-page="home"><span>⌂</span> Home</button><button data-page="search"><span>⌕</span> Search</button><button data-page="library"><span>▤</span> Your Library</button><button data-page="liked"><span>♥</span> Liked Songs</button><button data-page="upload"><span>＋</span> Upload Music</button><button data-page="upgrade"><span>✦</span> VIBEX Plus</button></nav><div class="side-label" style="position:absolute;bottom:25px">YOUR SOUND. YOUR SPACE.</div></aside>
+<main><header class="topbar"><div><div class="brand">VIBE<span>X</span></div><div class="greet">Good evening<strong id="welcomeName">Music lover</strong></div></div><div class="top-actions"><span id="authStatus" hidden></span><button class="voice-launch" id="voiceAssistantBtn" aria-label="Open VIBEX voice assistant" title="VIBEX Voice Assistant">🎙️ <span>VIBEX AI</span></button><button class="auth-btn" id="authOpen">Owner Login</button><div class="profile">V</div></div></header>
+<label class="searchbar"><span class="search-icon">⌕</span><input id="search" placeholder="Search songs, artists, albums..."><span>🎵</span></label>
+<section class="page-panel active" id="homePanel"><div class="chip-row"><button class="chip active" data-chip="All">All</button><button class="chip" data-chip="True Fans Charts">♧ True Fans Charts</button><button class="chip" data-chip="Music">Music</button><button class="chip" data-chip="Radio Mix">Radio Mix</button><button class="chip" data-chip="Podcasts">Podcasts</button></div>
+<div class="category-browser" id="categoryBrowser"><div class="category-browser-head"><div><h2>Browse categories</h2><div class="sub">Your uploaded music, automatically organised</div></div></div><div class="category-pills" id="categoryPills"></div></div>
+<div class="hero"><div class="hero-copy"><div class="eyebrow">WELCOME TO VIBEX</div><h1>Your sound.<br>Your universe.</h1><p>Discover your next favourite song, explore albums and feel every beat.</p><button class="hero-cta" data-page="search">EXPLORE MUSIC ↗</button></div><div class="vinyl"></div></div>
+<div class="section-head"><div><h2>TrueFans Charts</h2><div class="sub">The sounds everyone is playing</div></div><button class="textbtn" data-page="search">View all</button></div><div class="hscroll"><button class="music-card" data-collection="Hindi" data-title="Hindi Top 100"><div class="art"><b>HINDI<br>TOP 100</b></div><strong>Hindi Top 100</strong><small>Popular Hindi tracks</small></button><button class="music-card" data-query="Romance"><div class="art"><b>ROMANCE<br>TOP 50</b></div><strong>Romance Top 50</strong><small>Love is in the air</small></button><button class="music-card" data-query="Trending"><div class="art"><b>TRENDING<br>NOW</b></div><strong>Trending Now</strong><small>Fresh favourites</small></button></div>
+<div class="section-head"><div><h2>Made For You</h2><div class="sub">Pick a mood and press play</div></div></div><div class="moods"><button class="mood" data-query="Hindi">Hindi Mix</button><button class="mood" data-query="Arijit">Arijit Singh</button><button class="mood" data-query="Romantic">Romance</button><button class="mood" data-query="Party">Party</button><button class="mood" data-query="Bhakti">Bhakti</button><button class="mood" data-query="Workout">Workout</button></div>
+<div class="section-head"><div><h2>Hits By Eras</h2><div class="sub">Timeless music, one decade at a time</div></div><button class="textbtn" data-page="search">View all</button></div><div class="hscroll"><button class="music-card" data-query="80s"><div class="art"><b>80s</b></div><strong>Top Hindi Songs of 80s</strong><small>Golden classics</small></button><button class="music-card" data-query="90s"><div class="art"><b>90s</b></div><strong>Top Hindi Songs of 90s</strong><small>Evergreen melodies</small></button><button class="music-card" data-query="2000s"><div class="art"><b>2000s</b></div><strong>Top Hindi Songs of 2000s</strong><small>Millennium hits</small></button></div>
+<div class="section-head"><div><h2>Trending Playlists</h2><div class="sub">Your next repeat-worthy collection</div></div></div><div class="hscroll"><button class="music-card" data-query="Dance"><div class="art"><b>DESI<br>DANCE</b></div><strong>Desi Dance</strong><small>Move to the beat</small></button><button class="music-card" data-query="Arijit"><div class="art"><b>BEST OF<br>ARIJIT</b></div><strong>Best of Arijit Singh</strong><small>Heart-touching hits</small></button><button class="music-card" data-query="Love"><div class="art"><b>LOVE<br>HITS</b></div><strong>Love Hits</strong><small>Melodies for you</small></button></div>
+<div class="section-head"><div><h2>Albums</h2><div class="sub">Explore music by album</div></div><button class="textbtn" data-page="library">View all</button></div><div class="album-grid" id="albums"><div class="empty">Albums will appear here.</div></div>
+<div class="section-head"><div><h2 id="listTitle">Trending Songs</h2><div class="sub" id="listSub">Fresh sounds from VIBEX</div></div><button class="textbtn" id="playAll">▶ Play all</button></div><div class="tracklist" id="tracks"><div class="empty">Loading your music...</div></div></section>
+<section class="page-panel" id="searchPanel"><div class="section-head" style="margin-top:4px"><div><h2>Search & Discover</h2><div class="sub">Find songs, artists and albums</div></div></div><div class="moods"><button class="mood" data-query="Top Charts">Top Charts</button><button class="mood" data-query="90s">90s & 2000s</button><button class="mood" data-query="Love">Shades of Love</button><button class="mood" data-query="Romance">Romance</button><button class="mood" data-query="Party">Party</button><button class="mood" data-query="Bhakti">Bhakti</button><button class="mood" data-query="Retro">Retro</button><button class="mood" data-query="Podcast">Podcasts & Stories</button><button class="mood" data-query="Workout">Workout</button><button class="mood" data-query="English">English</button><button class="mood" data-query="Wedding">Wedding</button><button class="mood" data-query="Chill">Chill</button></div><div class="section-head"><div><h2 id="searchTitle">Search results</h2><div class="sub">Type above to search your VIBEX catalogue</div></div></div><div class="tracklist" id="searchTracks"><div class="empty">Start typing to discover music.</div></div></section>
+<section class="page-panel" id="libraryPanel"><div class="section-head" style="margin-top:4px"><div><h2>Your Library</h2><div class="sub">Albums and all public music</div></div></div><div class="section-head"><div><h2>Artists</h2><div class="sub">Explore every artist in your uploaded library</div></div></div><div class="album-grid" id="artistGrid"></div><div class="section-head"><div><h2>Albums</h2><div class="sub">Browse your album collections</div></div></div><div class="album-grid" id="libraryAlbums"></div><div class="section-head"><div><h2 id="libraryTitle">All Songs</h2><div class="sub">Available to everyone</div></div></div><div class="tracklist" id="libraryTracks"></div></section>
+<section class="page-panel" id="likedPanel"><div class="section-head" style="margin-top:4px"><div><h2>Liked Songs</h2><div class="sub">Your saved favourites</div></div></div><div class="tracklist" id="likedTracks"></div></section>
+<section class="page-panel" id="uploadPanel"><div class="section-head" style="margin-top:4px"><div><h2>VIBEX Studio</h2><div class="sub">Owner control centre</div></div></div><div class="uploadbox"><div><strong>Publish music to VIBEX</strong><p>Upload MP3, WAV and other audio files. Add an album name and artist to keep your library organised. Maximum 50 MB per file.</p><div class="cloud-status" id="uploadStatus" aria-live="polite"></div></div><button id="chooseFiles">＋ Upload music</button></div><div class="section-head"><div><h2>Library Manager</h2><div class="sub">Create categories, organise albums and safely remove collections</div></div><button class="textbtn" id="createCategory">＋ New category</button></div><div id="libraryManager" class="playlist-grid"><div class="empty">Loading library manager…</div></div><div class="section-head"><div><h2>Your Playlists</h2><div class="sub">Create and manage collections</div></div><button class="textbtn" id="createPlaylist">＋ New playlist</button></div><div class="playlist-grid" id="playlists"><div class="empty">Owner login required.</div></div><div class="section-head"><div><h2>All Public Tracks</h2><div class="sub">Your published catalogue</div></div><button class="textbtn" id="bulkDeleteTracks">Delete selected</button></div><div class="tracklist" id="uploadTracks"></div></section>
+<section class="page-panel" id="upgradePanel"><div class="upgrade-hero"><div class="eyebrow">A BIGGER SOUND EXPERIENCE</div><h1>Feel more with<br>VIBEX Plus.</h1><p>Make every listening moment feel special. A premium space for music lovers, with a clean experience designed around your sound.</p><button id="plusExplore">Explore VIBEX</button></div><div class="benefits"><div class="benefit"><div>🎧</div><b>Your music universe</b><small>Explore albums, artists and playlists in one place.</small></div><div class="benefit"><div>✨</div><b>Beautiful listening</b><small>A focused, smooth and distraction-light interface.</small></div><div class="benefit"><div>📚</div><b>Organised library</b><small>Discover music through albums and collections.</small></div><div class="benefit"><div>💜</div><b>Made for music fans</b><small>More ways to find the songs you love.</small></div></div><p class="sub" style="margin-top:20px">VIBEX Plus preview · No payment or subscription is enabled yet.</p></section>
+<section class="page-panel collection-panel" id="collectionPanel">
+  <button class="back-collection" id="collectionBack">← Back</button>
+  <div class="collection-hero"><div class="collection-art" id="collectionArt">♫</div><div class="collection-meta"><div class="eyebrow">VIBEX COLLECTION</div><h1 id="collectionTitle">Hindi Top 100</h1><p id="collectionDescription">Songs selected from your library</p><button class="collection-play" id="collectionPlay">▶ Play all</button></div></div>
+  <div class="collection-list-head"><div><h2>All songs</h2><div class="sub" id="collectionCount">0 songs</div></div><span>Tap anywhere on a song row to play</span></div>
+  <div class="tracklist collection-tracklist" id="collectionTracks"></div>
+</section>
+<div class="lyrics-panel" id="lyricsPanel" aria-live="polite"><div class="lyrics-head"><div><strong>Live Lyrics</strong><small id="lyricsTrackName">Now playing</small></div><div style="display:flex;gap:8px;align-items:center"><button id="lyricsEdit" title="Edit or paste synced lyrics" style="font-size:12px;border:1px solid #34563c;border-radius:20px;padding:7px 10px">Edit</button><button id="lyricsClose" aria-label="Close lyrics">×</button></div></div><div class="lyrics-body" id="lyricsBody"><div class="lyrics-empty">Play a song to find synced lyrics.</div></div></div>
+<div class="queue-panel" id="queuePanel"><div class="queue-head"><div><strong>Up Next</strong><small id="queueCount">0 songs</small></div><button id="queueClose">×</button></div><div id="queueList" class="queue-list"></div><div class="queue-actions"><button id="queueClear">Clear queue</button><button id="queueAddLibrary">Add all library songs</button></div></div><div class="lyrics-editor" id="lyricsEditor"><div class="lyrics-editor-card"><div class="queue-head"><div><strong>Edit synced lyrics</strong><small>Use LRC timestamps, one line per lyric</small></div><button id="lyricsEditorClose">×</button></div><textarea id="lyricsInput" placeholder="[00:12.00]First lyric line&#10;[00:16.50]Second lyric line" rows="10"></textarea><div class="lyrics-editor-actions"><button id="lyricsCancel">Cancel</button><button id="lyricsSave">Save lyrics</button></div><small>Saved on this device/browser only. Use [mm:ss.xx] format for karaoke sync.</small></div></div><div class="assistant-overlay" id="assistantOverlay" aria-hidden="true"><div class="assistant-card"><div class="assistant-top"><div class="assistant-orb">V</div><div><strong>VIBEX AI</strong><small id="assistantStatus">Your music assistant</small></div><button id="assistantClose" aria-label="Close assistant">×</button></div><div class="assistant-message" id="assistantMessage">Hi Kaushal! Main VIBEX hoon. Aap kya sunna chahenge?</div><button class="assistant-mic" id="assistantMic"><span>🎙️</span><b>Listening for you</b></button><div class="assistant-input-row"><input id="assistantText" placeholder="Try: Kesariya play karo"><button id="assistantSend">Send</button></div><small class="assistant-hint">Talk naturally in Hindi, English or Hinglish. I’ll understand you and control your music.</small></div></div><input id="fileInput" type="file" accept="audio/*" multiple hidden></main></div>
+<nav class="mobile-nav" aria-label="Main navigation"><button class="active" data-page="home"><span class="navico">⌂</span>Home</button><button data-page="search"><span class="navico">⌕</span>Search</button><button data-page="library"><span class="navico">▤</span>Library</button><button data-page="liked"><span class="navico">♥</span>Liked</button><button data-page="upload"><span class="navico">＋</span>Studio</button><button data-page="upgrade"><span class="navico">✦</span>Plus</button></nav>
+<footer class="player"><div class="now"><div class="cover">♫</div><div class="nowtext"><div class="trackname" id="nowTitle">Nothing playing</div><div class="artist" id="nowArtist">Choose a track to begin</div></div><button class="mini" id="queueToggle" title="Play queue">☷</button><button class="mini" id="lyricsToggle" title="Live lyrics">♫</button><button class="mini" id="likeCurrent">♡</button></div><div class="controls"><button id="shuffle" class="mode-btn" aria-label="Shuffle" title="Shuffle">⤨</button><button id="prev" aria-label="Previous">⏮</button><button class="play" id="play" aria-label="Play or pause">▶</button><button id="next" aria-label="Next">⏭</button><button id="repeat" class="mode-btn" aria-label="Repeat" title="Repeat">↻</button></div><div class="progress"><span id="currentTime">0:00</span><input id="seek" type="range" min="0" max="100" value="0"><span id="totalTime">0:00</span></div><div class="volume">♫ <input id="volume" type="range" min="0" max="1" step=".01" value=".8"></div></footer>
+<div class="auth-modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle"><div class="auth-card"><button class="auth-close" id="authClose" aria-label="Close">×</button><div class="brand" style="margin:0 0 18px">VIBE<span>X</span></div><h2 id="authTitle">Owner Login</h2><p id="authDescription">Only the VIBEX owner can upload and manage the public music catalogue. Everyone can listen without logging in.</p><label for="authEmail">Email</label><input id="authEmail" type="email" autocomplete="email" placeholder="Owner email"><label for="authPassword">Password</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="Your password"><div class="auth-row"><button class="auth-primary" id="authLogin">Log in</button><button class="auth-secondary" id="authSignup" style="display:none">Sign up</button></div><button class="auth-secondary" id="authLogout" style="display:none;width:100%;margin-top:10px">Log out</button><div class="auth-message" id="authMessage" aria-live="polite"></div></div></div><audio id="audio"></audio>
+<script src="https://cdn.jsdelivr.net/npm/jsmediatags@3.9.7/dist/jsmediatags.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = 'https://hxprdfhzuirmrqdzhwpo.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh4cHJkZmh6dWlybXJxZHpod3BvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0NjQ1NTQsImV4cCI6MjExMjA0MDU1NH0.2LHD8f29u5Wuro3f_D5lkQcMUoWkw16jcggHuv1BYys';
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const VIBEX_OWNER_ID = '91b5105b-7456-4a22-be8d-3704d17fefe3';
+const $=s=>document.querySelector(s), audio=$('#audio');
+let songs=[],current=-1,view='home',liked=new Set(),playlists=[],playlistTrackIds=new Map(),activePlaylistId=null,currentUser=null;
+let queueIds=[];
+
+// Account authentication
+const authModal = $('#authModal');
+function showAuth(message='') { $('#authMessage').textContent=message; authModal.classList.add('open'); }
+function closeAuth(){ authModal.classList.remove('open'); }
+function setAuthUI(user){
+  $('#welcomeName').textContent=user?.id===VIBEX_OWNER_ID?'Welcome back, Owner':'Music lover';
+  $('#authStatus').textContent=user?(user.id===VIBEX_OWNER_ID?'OWNER · '+user.email:'Signed in'):'Public listening';
+  $('#authOpen').textContent=user?(user.id===VIBEX_OWNER_ID?'Owner Panel':'Account'):'Owner Login';
+  $('#authLogout').style.display=user?'block':'none';
+  $('#authLogin').style.display=user?'none':'block';
+  $('#authSignup').style.display='none';
+  $('#authTitle').textContent=user?'Your VIBEX account':'Welcome to VIBEX';
+  $('#authDescription').textContent=user?(user.id===VIBEX_OWNER_ID?'Owner access enabled. You can manage the public music catalogue.':'This account can listen, but owner tools are restricted.'):'Only the VIBEX owner can upload and manage music. Everyone can listen without logging in.';
+  if(user){$('#authEmail').value=user.email||'';$('#authEmail').disabled=true;$('#authPassword').style.display='none';}
+  else{$('#authEmail').disabled=false;$('#authPassword').style.display='block';}
+}
+$('#authOpen').addEventListener('click',async()=>{const {data:{session}}=await supabaseClient.auth.getSession();setAuthUI(session?.user||null);showAuth();});
+$('#authClose').addEventListener('click',closeAuth);
+authModal.addEventListener('click',e=>{if(e.target===authModal)closeAuth();});
+$('#authSignup').addEventListener('click',async()=>{
+  const email=$('#authEmail').value.trim(),password=$('#authPassword').value;
+  if(!email||password.length<6){$('#authMessage').textContent='Enter a valid email and password (minimum 6 characters).';return;}
+  $('#authMessage').textContent='Creating account…';
+  const {data,error}=await supabaseClient.auth.signUp({email,password});
+  $('#authMessage').textContent=error?error.message:(data.session?'Account created. You are signed in!':'Account created. Check your email to confirm, then log in.');
+  if(data.session)closeAuth();
+});
+$('#authLogin').addEventListener('click',async()=>{
+  const email=$('#authEmail').value.trim(),password=$('#authPassword').value;
+  if(!email||!password){$('#authMessage').textContent='Enter your email and password.';return;}
+  $('#authMessage').textContent='Logging in…';
+  const {error}=await supabaseClient.auth.signInWithPassword({email,password});
+  $('#authMessage').textContent=error?error.message:'Login successful!';
+  if(!error){closeAuth();if(supabaseClient.auth.getUser){const {data:{user}}=await supabaseClient.auth.getUser();if(user?.id===VIBEX_OWNER_ID)switchPage('upload');}}
+});
+$('#authLogout').addEventListener('click',async()=>{
+  const {error}=await supabaseClient.auth.signOut();
+  $('#authMessage').textContent=error?error.message:'You are logged out.';
+});
+
+const fmt=n=>{if(!isFinite(Number(n)))return'0:00';return Math.floor(Number(n)/60)+':'+String(Math.floor(Number(n)%60)).padStart(2,'0');};
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function setStatus(message,isError=false){const el=$('#uploadStatus');el.textContent=message;el.style.color=isError?'#ff9b9b':'var(--lime)';}
+function clearAccountData(){audio.pause();audio.removeAttribute('src');audio.load();songs=[];liked.clear();playlists=[];playlistTrackIds.clear();activePlaylistId=null;current=-1;view='home';$('#nowTitle').textContent='Nothing playing';$('#nowArtist').textContent='Choose a track to begin';$('#play').textContent='▶';$('#likeCurrent').textContent='♡';setStatus('');render();renderPlaylists();}
+
+function cleanAlbumName(value='') { return String(value||'Singles').replace(/^\[\[VIBEXCAT:[^\]]+\]\]\s*/,'') || 'Singles'; }
+function detectCategory(title='',artist='',album='') {
+  const raw=String(album||''); const marker=raw.match(/^\[\[VIBEXCAT:([^\]]+)\]\]/i);
+  if(marker && marker[1].toUpperCase()!=='AUTO') return marker[1];
+  const t=(String(title)+' '+String(artist)+' '+cleanAlbumName(raw)).toLowerCase();
+  if(/\b(punjabi|sidhu|diljit|karan aujla|shubh|ap dhillon|guru randhawa)\b/.test(t))return 'Punjabi';
+  if(/\b(bhojpuri|pawan singh|khesari|shilpi raj)\b/.test(t))return 'Bhojpuri';
+  if(/\b(bhajan|bhakti|aarti|mantra|shiv|krishna|hanuman|ram bhajan)\b/.test(t))return 'Devotional';
+  if(/\b(english|taylor swift|ed sheeran|weeknd|ariana|justin bieber|coldplay|dua lipa)\b/.test(t))return 'English';
+  if(/\b(hindi|bollywood|arijit|shreya|sonu nigam|atif aslam|jubin|udit narayan|alka yagnik|kishore|lata|mohit chauhan)\b/.test(t))return 'Hindi';
+  return 'Uncategorised';
+}
+function categoryOf(song){return song.category||detectCategory(song.name,song.artist,song.albumRaw||song.album);}
+function songsForCategory(category){return songs.filter(song=>categoryOf(song)===category);}
+function allCategories(){return [...new Set([...songs.map(categoryOf),'Unassigned'].filter(Boolean))].sort((a,b)=>a.localeCompare(b));}
+function renderCategoryBrowser(){
+  const categories=allCategories().filter(c=>songsForCategory(c).length);
+  const el=$('#categoryPills');if(!el)return;
+  el.innerHTML=categories.map(category=>`<button class="category-pill" onclick="openCollection('${esc(category).replace(/'/g, '&#39;')}','${esc(category).replace(/'/g, '&#39;')} Music')">${esc(category)}<small>${songsForCategory(category).length}</small></button>`).join('');
+  renderLibraryManager();
+}
+function renderLibraryManager(){
+  const el=$('#libraryManager');if(!el)return;
+  if(!currentUser||currentUser.id!==VIBEX_OWNER_ID){el.innerHTML='<div class="empty">Owner login required to manage categories and albums.</div>';return;}
+  const cats=allCategories().filter(c=>c!=='Unassigned');
+  const albums=[...new Set(songs.map(s=>s.album||'Singles'))].sort((a,b)=>a.localeCompare(b));
+  const catHtml=cats.map(c=>`<div class="playlist-card"><strong>▦ ${esc(c)}</strong><small>${songsForCategory(c).length} songs</small><button class="textbtn" style="margin-top:10px" onclick="deleteCategory(decodeURIComponent('${encodeURIComponent(c)}'))">Delete category</button></div>`).join('');
+  const albumHtml=albums.map(a=>`<div class="playlist-card"><strong>♫ ${esc(a)}</strong><small>${songs.filter(s=>(s.album||'Singles')===a).length} songs</small><button class="textbtn" style="margin-top:10px" onclick="deleteAlbum(decodeURIComponent('${encodeURIComponent(a)}'))">Delete album</button></div>`).join('');
+  el.innerHTML=(catHtml||'')+(albumHtml||'')||'<div class="empty">No categories or albums yet. Upload music or create a category.</div>';
+}
+async function deleteCategory(category){
+  if(!currentUser||currentUser.id!==VIBEX_OWNER_ID)return;
+  const affected=songs.filter(s=>categoryOf(s)===category);
+  if(!affected.length)return;
+  if(!confirm(`Delete category “${category}”? ${affected.length} song(s) will be kept and moved to Unassigned. No audio files will be deleted.`))return;
+  setStatus(`Moving ${affected.length} songs out of ${category}…`);
+  for(const song of affected){const nextAlbum=`[[VIBEXCAT:Unassigned]] ${song.album||'Singles'}`;const {error}=await supabaseClient.from('vibex_tracks').update({album_name:nextAlbum}).eq('id',song.id);if(error){setStatus('Category update stopped: '+error.message,true);return;}}
+  await loadCloudData(currentUser);setStatus(`Category “${category}” deleted. Songs are safe in Unassigned.`);
+}
+async function deleteAlbum(album){
+  if(!currentUser||currentUser.id!==VIBEX_OWNER_ID)return;
+  const affected=songs.filter(s=>(s.album||'Singles')===album);
+  if(!affected.length)return;
+  if(!confirm(`Delete album “${album}”? ${affected.length} song(s) will be kept in the same category under Unassigned album. No audio files will be deleted.`))return;
+  setStatus(`Moving ${affected.length} songs out of ${album}…`);
+  for(const song of affected){const category=categoryOf(song);const nextAlbum=`[[VIBEXCAT:${category}]] Unassigned` ;const {error}=await supabaseClient.from('vibex_tracks').update({album_name:nextAlbum}).eq('id',song.id);if(error){setStatus('Album update stopped: '+error.message,true);return;}}
+  await loadCloudData(currentUser);setStatus(`Album “${album}” deleted. Songs are safe.`);
+}
+async function deleteSong(id){
+  if(!currentUser||currentUser.id!==VIBEX_OWNER_ID)return;
+  const song=songs.find(s=>s.id===id);if(!song)return;
+  if(!confirm(`Permanently delete “${song.name}”? This removes the song and its uploaded audio file.`))return;
+  if(current===songs.indexOf(song)){audio.pause();audio.removeAttribute('src');audio.load();current=-1;}
+  const {error}=await supabaseClient.from('vibex_tracks').delete().eq('id',id);
+  if(error){alert('Could not delete song: '+error.message);return;}
+  if(song.storage_path){const {error:storageError}=await supabaseClient.storage.from('vibex-music').remove([song.storage_path]);if(storageError)console.warn('Track row deleted; audio cleanup needs attention:',storageError);}
+  await loadCloudData(currentUser);setStatus('Song deleted.');
+}
+window.deleteCategory=deleteCategory;window.deleteAlbum=deleteAlbum;window.deleteSong=deleteSong;
+$('#createCategory').onclick=async()=>{if(!currentUser||currentUser.id!==VIBEX_OWNER_ID){showAuth('Owner login is required.');return;}const name=prompt('New category name:');if(name===null)return;const clean=name.trim();if(!clean||clean.length>50){alert('Category name must be 1–50 characters.');return;}if(allCategories().some(c=>c.toLowerCase()===clean.toLowerCase())){alert('That category already exists.');return;}alert(`Category “${clean}” will be available as soon as you upload the first song into it. Choose it in the upload category field.`);};
+
+async function loadCloudData(user){
+  currentUser=user||null;
+  setStatus('Loading public VIBEX music…');
+  try{
+    const {data:trackRows,error:trackError}=await supabaseClient.from('vibex_tracks').select('*').order('created_at',{ascending:false});
+    if(trackError)throw trackError;
+    songs=(trackRows||[]).map(t=>({id:t.id,name:t.title,artist:t.artist||'Unknown artist',album:cleanAlbumName(t.album_name||'Singles'),albumRaw:t.album_name||'Singles',category:detectCategory(t.title,t.artist,t.album_name),duration:Number(t.duration_seconds)||0,storage_path:t.storage_path,isCloud:true}));
+    liked.clear();playlists=[];playlistTrackIds.clear();activePlaylistId=null;
+    if(user && user.id===VIBEX_OWNER_ID){
+      const [likeRes,playlistRes]=await Promise.all([
+        supabaseClient.from('vibex_liked_songs').select('track_id'),
+        supabaseClient.from('vibex_playlists').select('*').order('created_at',{ascending:false})
+      ]);
+      if(likeRes.error)throw likeRes.error;
+      if(playlistRes.error)throw playlistRes.error;
+      liked=new Set((likeRes.data||[]).map(x=>x.track_id));
+      playlists=playlistRes.data||[];
+      const ids=playlists.map(p=>p.id);
+      if(ids.length){
+        const {data,error}=await supabaseClient.from('vibex_playlist_tracks').select('playlist_id,track_id').in('playlist_id',ids);
+        if(error)throw error;
+        (data||[]).forEach(row=>{if(!playlistTrackIds.has(row.playlist_id))playlistTrackIds.set(row.playlist_id,new Set());playlistTrackIds.get(row.playlist_id).add(row.track_id);});
+      }
+    }
+    setStatus(`${songs.length} public songs available${user?.id===VIBEX_OWNER_ID?' · Owner mode':''}`);
+    render();renderPlaylists();renderAlbums();renderCategoryBrowser();
+  }catch(error){setStatus('Cloud catalogue error: '+(error.message||'Please try again.'),true);console.error('VIBEX public catalogue:',error);}
+}
+
+function visibleSongs(){
+  let q=$('#search').value.toLowerCase();
+  return songs.filter(s=>{
+    const matches=(s.name+' '+s.artist).toLowerCase().includes(q);
+    if(!matches)return false;
+    if(view==='liked')return liked.has(s.id);
+    if(view==='playlist'&&activePlaylistId)return (playlistTrackIds.get(activePlaylistId)||new Set()).has(s.id);
+    if(view==='album')return (s.album||'Singles')===window.activeAlbumName;
+    return true;
+  });
+}
+function render(){
+  const list=visibleSongs();
+  const active=playlists.find(p=>p.id===activePlaylistId);
+  $('#listTitle').textContent=view==='liked'?'Liked songs':view==='library'?'Your library':view==='upload'?'All public tracks':view==='playlist'?(active?.name||'Playlist'):view==='album'?(window.activeAlbumName||'Album'):'All public tracks';
+  $('#listSub').textContent=`${list.length} tracks in this view`;
+  const markup=list.length?list.map(s=>{
+    const i=songs.indexOf(s);
+    return `<div class="track" data-song-index="${i}"><div class="cover">♫</div><div class="track-main"><div class="trackname">${esc(s.name)}</div><div class="artist">${esc(s.artist)}</div></div><div class="duration">${fmt(s.duration)}</div><div class="track-actions"><button class="mini" title="${liked.has(s.id)?'Unlike':'Like'}" onclick="toggleLike('${s.id}')">${liked.has(s.id)?'♥':'♡'}</button><button class="mini" title="Add to playlist" onclick="addTrackToPlaylist('${s.id}')">＋</button><button class="mini" title="Play" onclick="playSong(${i})">▶</button><button class="mini" title="Add to queue" onclick="queueSong('${s.id}')">☷</button>${currentUser?.id===VIBEX_OWNER_ID?`<button class="mini" title="Delete song" onclick="deleteSong('${s.id}')">🗑</button>`:''}</div></div>`;
+  }).join(''):'<div class="empty">No tracks here yet. Upload music to your cloud library to get started.</div>';
+  ['#tracks','#searchTracks','#libraryTracks','#likedTracks','#uploadTracks'].forEach(sel=>{const el=$(sel);if(el)el.innerHTML=markup;});
+  if(currentUser?.id===VIBEX_OWNER_ID){$$('#uploadTracks .track').forEach(row=>{const index=Number(row.dataset.songIndex),song=songs[index];if(song){const check=document.createElement('input');check.type='checkbox';check.className='bulk-track-check';check.dataset.trackId=song.id;check.setAttribute('aria-label',`Select ${song.name} for deletion`);check.style.cssText='width:18px;height:18px;accent-color:var(--red);margin-right:8px';row.prepend(check);}});}
+  const libAlbums=$('#libraryAlbums');if(libAlbums)libAlbums.innerHTML=$('#albums').innerHTML;
+  const artistGrid=$('#artistGrid');
+  if(artistGrid){
+    const artistGroups=new Map();
+    songs.forEach(song=>{const name=(song.artist||'Unknown artist').trim()||'Unknown artist';if(!artistGroups.has(name))artistGroups.set(name,[]);artistGroups.get(name).push(song);});
+    artistGrid.innerHTML=artistGroups.size?[...artistGroups.entries()].sort((a,b)=>a[0].localeCompare(b[0])).map(([name,tracks])=>`<button class="artist-card" onclick="openArtist('${encodeURIComponent(name)}')"><span class="artist-avatar">${esc(name.slice(0,1).toUpperCase())}</span><strong>${esc(name)}</strong><small>${tracks.length} ${tracks.length===1?'track':'tracks'} · Artist profile</small></button>`).join(''):'<div class="empty">Artist profiles will appear after you upload songs.</div>';
+  }
+  renderQueue();
+  const searchTitle=$('#searchTitle');if(searchTitle)searchTitle.textContent=$('#search').value.trim()?`Results for “${$('#search').value.trim()}”`:'Search results';
+}
+function renderAlbums(){
+  const el=$('#albums');
+  const groups=new Map();
+  songs.forEach(song=>{const name=song.album||'Singles';if(!groups.has(name))groups.set(name,[]);groups.get(name).push(song);});
+  if(!groups.size){el.innerHTML='<div class="empty">No albums published yet.</div>';return;}
+  el.innerHTML=[...groups.entries()].map(([name,tracks])=>`<button class="album-card" onclick="openAlbum('${encodeURIComponent(name)}')"><strong>▰ ${esc(name)}</strong><small>${tracks.length} ${tracks.length===1?'track':'tracks'} · ${esc(tracks[0].artist)}</small></button>`).join('');
+  const lib=$('#libraryAlbums');if(lib)lib.innerHTML=el.innerHTML;
+}
+let collectionReturnPage='home',collectionSongs=[];
+function openCollectionView(title,items,description='Your VIBEX music collection'){
+  collectionReturnPage=view==='collection'?collectionReturnPage:view;collectionSongs=items.slice();
+  document.querySelectorAll('.page-panel').forEach(panel=>panel.classList.remove('active'));
+  $('#collectionTitle').textContent=title;$('#collectionDescription').textContent=description;
+  $('#collectionCount').textContent=`${items.length} ${items.length===1?'song':'songs'}`;
+  $('#collectionArt').textContent=title.toLowerCase().includes('punjabi')?'♪':title.toLowerCase().includes('english')?'♫':'𝅘𝅥𝅮';
+  $('#collectionTracks').innerHTML=items.length?items.map(song=>{const i=songs.indexOf(song);return `<div class="track" data-song-index="${i}"><div class="cover">♫</div><div class="track-main"><div class="trackname">${esc(song.name)}</div><div class="artist">${esc(song.artist)}</div></div><div class="duration">${fmt(song.duration)}</div><div class="track-actions"><button class="mini" title="Like" onclick="event.stopPropagation();toggleLike('${song.id}')">${liked.has(song.id)?'♥':'♡'}</button><button class="mini" title="Play" onclick="event.stopPropagation();playSong(${i})">▶</button></div></div>`;}).join(''):'<div class="empty">No songs in this collection yet. Upload music or choose another category.</div>';
+  $('#collectionPanel').classList.add('active');view='collection';document.querySelectorAll('[data-page]').forEach(x=>x.classList.remove('active'));window.scrollTo({top:0,behavior:'auto'});
+}
+window.openCollection=(category,title)=>openCollectionView(title||category,songsForCategory(category),`${category} songs from your uploaded library`);
+window.openAlbum=encodedName=>{const name=decodeURIComponent(encodedName);const items=songs.filter(song=>song.album===name);openCollectionView(name,items,`${items.length} tracks · Album collection`);};
+window.openArtist=encodedName=>{const name=decodeURIComponent(encodedName);const items=songs.filter(song=>(song.artist||'Unknown artist').trim()===name);openCollectionView(name,items,`Artist profile · ${items.length} tracks · ${[...new Set(items.map(x=>x.album||'Singles'))].length} albums`);};
+$('#collectionBack').onclick=()=>{const target=collectionReturnPage||'home';switchPage(target);};
+$('#collectionPlay').onclick=()=>{if(collectionSongs.length)playSong(songs.indexOf(collectionSongs[0]));};
+
+function renderPlaylists(){
+  const el=$('#playlists');
+  if(!currentUser || currentUser.id!==VIBEX_OWNER_ID){el.innerHTML='<div class="empty">Public listening is open. Owner playlists are managed from the admin account.</div>';return;}
+  if(!playlists.length){el.innerHTML='<div class="empty">No playlists yet. Tap “New playlist” to create one.</div>';return;}
+  el.innerHTML=playlists.map(p=>`<button class="playlist-card ${activePlaylistId===p.id?'active':''}" onclick="openPlaylist('${p.id}')"><strong>♫ ${esc(p.name)}</strong><small>${(playlistTrackIds.get(p.id)||new Set()).size} songs · Open playlist</small></button>`).join('');
+}
+window.openPlaylist=id=>{activePlaylistId=id;const playlist=playlists.find(p=>p.id===id);const ids=playlistTrackIds.get(id)||new Set();openCollectionView(playlist?.name||'Playlist',songs.filter(song=>ids.has(song.id)),`${ids.size} songs · Your playlist`);};
+window.toggleLike=async id=>{
+  if(!currentUser || currentUser.id!==VIBEX_OWNER_ID){showAuth('Only the VIBEX owner can manage account features.');return;}
+  const wasLiked=liked.has(id);liked[wasLiked?'delete':'add'](id);render();if(current===songs.findIndex(s=>s.id===id))$('#likeCurrent').textContent=liked.has(id)?'♥':'♡';
+  const result=wasLiked?await supabaseClient.from('vibex_liked_songs').delete().eq('user_id',currentUser.id).eq('track_id',id):await supabaseClient.from('vibex_liked_songs').insert({user_id:currentUser.id,track_id:id});
+  if(result.error){wasLiked?liked.add(id):liked.delete(id);render();setStatus('Could not update like: '+result.error.message,true);}
+};
+window.addTrackToPlaylist=async trackId=>{
+  if(!currentUser || currentUser.id!==VIBEX_OWNER_ID){showAuth('Owner login is required to manage playlists.');return;}
+  if(!playlists.length){alert('Create a playlist first using New playlist.');return;}
+  const choices=playlists.map((p,i)=>`${i+1}. ${p.name}`).join('\n');
+  const answer=prompt('Choose playlist number:\n'+choices);
+  if(answer===null)return;
+  const index=Number(answer)-1,playlist=playlists[index];
+  if(!playlist){alert('That playlist number is not valid.');return;}
+  const {error}=await supabaseClient.from('vibex_playlist_tracks').insert({playlist_id:playlist.id,track_id:trackId});
+  if(error&&error.code!=='23505'){alert('Could not add song: '+error.message);return;}
+  if(!playlistTrackIds.has(playlist.id))playlistTrackIds.set(playlist.id,new Set());
+  playlistTrackIds.get(playlist.id).add(trackId);render();renderPlaylists();
+};
+$('#createPlaylist').onclick=async()=>{
+  if(!currentUser || currentUser.id!==VIBEX_OWNER_ID){showAuth('Only the VIBEX owner can create playlists.');return;}
+  const name=prompt('Enter a playlist name (up to 80 characters):');
+  if(name===null)return;
+  if(!name.trim()||name.trim().length>80){alert('Playlist name must be between 1 and 80 characters.');return;}
+  const {data,error}=await supabaseClient.from('vibex_playlists').insert({user_id:currentUser.id,name:name.trim()}).select().single();
+  if(error){alert('Could not create playlist: '+error.message);return;}
+  playlists.unshift(data);playlistTrackIds.set(data.id,new Set());renderPlaylists();
+};
+
+async function playSong(i,resetQueue=false){
+  if(i<0||i>=songs.length)return;
+  const song=songs[i];current=i;
+  if(resetQueue||!queueIds.length){queueIds=songs.map(x=>x.id);saveQueue();}
+  try{
+    const {data}=supabaseClient.storage.from('vibex-music').getPublicUrl(song.storage_path);
+    if(!data?.publicUrl)throw new Error('Public audio URL unavailable.');
+    audio.src=data.publicUrl;await audio.play();
+    $('#nowTitle').textContent=song.name;$('#nowArtist').textContent=song.artist;$('#play').textContent='Ⅱ';$('#likeCurrent').textContent=liked.has(song.id)?'♥':'♡';if($('#lyricsPanel').classList.contains('open'))loadLyrics(song);else{lyricTrackId=null;lyricLines=[];}renderQueue();
+  }catch(error){setStatus('Could not play this track: '+error.message,true);console.error(error);}
+}
+function saveQueue(){try{localStorage.setItem('vibex_queue',JSON.stringify(queueIds));}catch(e){}}
+function renderQueue(){
+  const panel=$('#queueList');if(!panel)return;
+  const valid=queueIds.map(id=>songs.find(s=>s.id===id)).filter(Boolean);
+  $('#queueCount').textContent=`${valid.length} songs`;
+  panel.innerHTML=valid.length?valid.map((song,pos)=>`<div class="queue-item ${songs.indexOf(song)===current?'current':''}"><span>${pos+1}</span><div><b>${esc(song.name)}</b><small>${esc(song.artist)}</small></div><button title="Move up" onclick="moveQueued('${song.id}',-1)">↑</button><button title="Move down" onclick="moveQueued('${song.id}',1)">↓</button><button title="Play now" onclick="playQueued('${song.id}')">▶</button><button title="Remove from queue" onclick="removeQueued('${song.id}')">×</button></div>`).join(''):'<div class="empty">Your queue is empty. Play a song or add your library.</div>';
+}
+window.queueSong=id=>{if(!queueIds.includes(id))queueIds.push(id);saveQueue();renderQueue();};
+window.playQueued=id=>{const i=songs.findIndex(s=>s.id===id);if(i>=0)playSong(i);};
+window.moveQueued=(id,delta)=>{const at=queueIds.indexOf(id),to=at+delta;if(at<0||to<0||to>=queueIds.length)return;[queueIds[at],queueIds[to]]=[queueIds[to],queueIds[at]];saveQueue();renderQueue();};
+window.removeQueued=id=>{queueIds=queueIds.filter(x=>x!==id);saveQueue();renderQueue();};
+function playNextInQueue(){const currentId=current>=0?songs[current]?.id:null;const at=queueIds.indexOf(currentId);const nextId=queueIds[(at+1)%queueIds.length];const nextIndex=songs.findIndex(s=>s.id===nextId);if(nextIndex>=0)playSong(nextIndex);else if(songs.length)playSong((current+1)%songs.length);}
+let lyricLines=[],lyricTrackId=null,lyricFetchToken=0,lastActiveLyric=-1;
+function parseSyncedLyrics(raw){
+  const lines=[];
+  String(raw||'').replace(/^\uFEFF/,'').split(/\r?\n/).forEach(line=>{
+    const matches=[...line.matchAll(/\[(\d{1,2}):(\d{2})(?:[.:](\d{1,3}))?\]/g)];
+    if(!matches.length)return;
+    const text=line.replace(/(?:\[\d{1,2}:\d{2}(?:[.:]\d{1,3})?\])+/g,'').trim();
+    if(!text)return;
+    matches.forEach(m=>{const fraction=m[3]||'0';const millis=Number(fraction)/(fraction.length===1?10:fraction.length===2?100:1000);lines.push({time:Number(m[1])*60+Number(m[2])+millis,text});});
+  });
+  return lines.sort((a,b)=>a.time-b.time);
+}
+async function loadLyrics(song){
+  const token=++lyricFetchToken;lyricTrackId=song.id;lastActiveLyric=-1;lyricLines=[];
+  $('#lyricsTrackName').textContent=`${song.name} · ${song.artist}`;
+  $('#lyricsBody').innerHTML='<div class="lyrics-empty">Finding lyrics for this track…</div>';
+  const renderSynced=lines=>{lyricLines=lines;lastActiveLyric=-1;$('#lyricsBody').innerHTML=lines.map((line,i)=>`<div class="lyrics-line" data-lyric-index="${i}">${esc(line.text)}</div>`).join('');};
+  try{
+    const custom=localStorage.getItem('vibex_lyrics_'+song.id);
+    if(custom){const customLines=parseSyncedLyrics(custom);if(customLines.length)renderSynced(customLines);else{$('#lyricsBody').innerHTML=String(custom).split(/\r?\n/).filter(Boolean).map(line=>`<div class="lyrics-line">${esc(line)}</div>`).join('')||'<div class="lyrics-empty">No lyrics saved for this song.</div>';}return;}
+    const params=new URLSearchParams({track_name:song.name||'',artist_name:song.artist||''});
+    if(song.album)params.set('album_name',song.album);
+    if(song.duration)params.set('duration',String(Math.round(song.duration)));
+    let data=null;
+    // First try the exact-track endpoint.
+    try{const exact=await fetch('https://lrclib.net/api/get?'+params.toString(),{headers:{Accept:'application/json','Lrclib-Client':'VIBEX/2.2','X-User-Agent':'VIBEX/2.2'}});if(exact.ok)data=await exact.json();}catch(_e){}
+    if(token!==lyricFetchToken)return;
+    // If metadata did not match exactly, search the catalogue and choose the closest title/artist.
+    if(!data || (!data.syncedLyrics&&!data.plainLyrics)){
+      const q=new URLSearchParams({q:[song.name,song.artist].filter(Boolean).join(' ')});
+      const found=await fetch('https://lrclib.net/api/search?'+q.toString(),{headers:{Accept:'application/json','Lrclib-Client':'VIBEX/2.2','X-User-Agent':'VIBEX/2.2'}});
+      if(found.ok){const results=await found.json();if(Array.isArray(results)&&results.length){
+        const norm=v=>String(v||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim();
+        const title=norm(song.name),artist=norm(song.artist);
+        const ranked=results.map(item=>{const t=norm(item.trackName),a=norm(item.artistName);let score=(t===title?5:t.includes(title)||title.includes(t)?3:0)+(a===artist?4:a.includes(artist)||artist.includes(a)?2:0)+(item.syncedLyrics?1:0);return{item,score};}).sort((a,b)=>b.score-a.score);
+        data=ranked[0]?.item||null;
+      }}
+    }
+    if(token!==lyricFetchToken)return;
+    if(data?.syncedLyrics){const synced=parseSyncedLyrics(data.syncedLyrics);if(synced.length){renderSynced(synced);return;}}
+    if(data?.plainLyrics){lyricLines=[];$('#lyricsBody').innerHTML=String(data.plainLyrics).split(/\r?\n/).filter(Boolean).map(line=>`<div class="lyrics-line">${esc(line)}</div>`).join('');return;}
+    throw new Error('No matching lyrics');
+  }catch(error){if(token===lyricFetchToken){lyricLines=[];$('#lyricsBody').innerHTML='<div class="lyrics-empty">Lyrics could not be found for this track. Check the song title and artist metadata, or use Edit to add your own synced LRC lyrics.</div>';console.warn('VIBEX lyrics lookup:',error);}}
+}
+function updateLiveLyrics(){if(!lyricLines.length)return;let active=-1;for(let i=0;i<lyricLines.length;i++){if(audio.currentTime>=lyricLines[i].time)active=i;else break;}if(active===lastActiveLyric)return;lastActiveLyric=active;const body=$('#lyricsBody'),nodes=$$('#lyricsBody .lyrics-line');nodes.forEach((node,i)=>node.classList.toggle('active',i===active));if(active>=0){const node=nodes[active];if(node)body.scrollTo({top:Math.max(0,node.offsetTop-body.clientHeight/2),behavior:'smooth'});}}
+const $$=s=>document.querySelectorAll(s);
+$('#lyricsToggle').onclick=()=>{const panel=$('#lyricsPanel');panel.classList.toggle('open');if(panel.classList.contains('open')&&current>=0&&lyricTrackId!==songs[current].id)loadLyrics(songs[current]);};
+$('#lyricsClose').onclick=()=>$('#lyricsPanel').classList.remove('open');
+$('#lyricsEdit').onclick=()=>{if(current<0){alert('Play a song first.');return;}const saved=localStorage.getItem('vibex_lyrics_'+songs[current].id);$('#lyricsInput').value=saved||lyricLines.map(x=>`[${String(Math.floor(x.time/60)).padStart(2,'0')}:${(x.time%60).toFixed(2).padStart(5,'0')}]${x.text}`).join('\n');$('#lyricsEditor').classList.add('open');};
+$('#lyricsEditorClose').onclick=$('#lyricsCancel').onclick=()=>$('#lyricsEditor').classList.remove('open');
+$('#lyricsSave').onclick=()=>{if(current<0)return;const value=$('#lyricsInput').value.trim();if(!value){alert('Paste lyrics first.');return;}localStorage.setItem('vibex_lyrics_'+songs[current].id,value);$('#lyricsEditor').classList.remove('open');loadLyrics(songs[current]);};
+async function readAudioTags(file){
+  return new Promise(resolve=>{
+    if(!window.jsmediatags?.read){resolve({});return;}
+    window.jsmediatags.read(file,{onSuccess:result=>resolve(result.tags||{}),onError:()=>resolve({})});
+  });
+}
+$('#fileInput').addEventListener('change',async e=>{
+  const files=[...e.target.files];e.target.value='';
+  if(!files.length)return;
+  if(!currentUser || currentUser.id!==VIBEX_OWNER_ID){showAuth('Owner login is required to upload music. Visitors can listen without logging in.');return;}
+  const albumName=(prompt('Album name (leave blank to use embedded metadata, or Singles):')||'').trim();
+  const categoryChoice=(prompt('Category name (any custom category is allowed). Leave blank for automatic detection:')||'').trim();
+  const selectedCategory=categoryChoice||'AUTO';
+  const artistName=(prompt('Artist name:')||'VIBEX').trim()||'VIBEX';
+  for(let n=0;n<files.length;n++){
+    const file=files[n];
+    const tags=await readAudioTags(file);
+    const fileTitle=String(tags.title||file.name.replace(/\.[^.]+$/,''));
+    const fileArtist=String(tags.artist||artistName);
+    const fileAlbum=String(albumName||tags.album||'Singles');
+    const fileGenre=String(tags.genre||'');
+    const fileCategory=selectedCategory==='AUTO'?detectCategory(file.name+' '+fileTitle,fileArtist,fileGenre+' '+fileAlbum):selectedCategory;
+    const storedAlbumName=`[[VIBEXCAT:${fileCategory}]] ${fileAlbum}`;
+    if(!file.type.startsWith('audio/')){setStatus(`Skipped ${file.name}: choose an audio file.`,true);continue;}
+    if(file.size>50*1024*1024){setStatus(`Skipped ${file.name}: file is larger than 50 MB.`,true);continue;}
+    setStatus(`Uploading ${n+1} of ${files.length}: ${file.name}…`);
+    const ext=(file.name.split('.').pop()||'mp3').toLowerCase().replace(/[^a-z0-9]/g,'')||'mp3';
+    const path=`${currentUser.id}/${crypto.randomUUID()}.${ext}`;
+    const mimeTypes={mp3:'audio/mpeg',wav:'audio/wav',m4a:'audio/mp4',mp4:'audio/mp4',aac:'audio/aac',ogg:'audio/ogg',flac:'audio/flac',webm:'audio/webm'};
+    const allowedTypes=['audio/mpeg','audio/mp3','audio/mp4','audio/aac','audio/wav','audio/x-wav','audio/ogg','audio/flac','audio/webm','audio/x-m4a'];
+    const mime=allowedTypes.includes(file.type)?file.type:(mimeTypes[ext]||'audio/mpeg');
+    try{
+      const {error:uploadError}=await supabaseClient.storage.from('vibex-music').upload(path,file,{contentType:mime,upsert:false});
+      if(uploadError)throw uploadError;
+      const meta=new Audio();const duration=await new Promise(resolve=>{meta.preload='metadata';const tempUrl=URL.createObjectURL(file);meta.onloadedmetadata=()=>{URL.revokeObjectURL(tempUrl);resolve(Number.isFinite(meta.duration)?meta.duration:0);};meta.onerror=()=>{URL.revokeObjectURL(tempUrl);resolve(0);};meta.src=tempUrl;});
+      const {error:insertError}=await supabaseClient.from('vibex_tracks').insert({user_id:currentUser.id,title:fileTitle,artist:fileArtist,album_name:storedAlbumName,storage_path:path,duration_seconds:duration,mime_type:mime,size_bytes:file.size});
+      if(insertError){await supabaseClient.storage.from('vibex-music').remove([path]);throw insertError;}
+    }catch(error){setStatus(`Upload failed for ${file.name}: ${error.message}`,true);console.error(error);}
+  }
+  await loadCloudData(currentUser);
+});
+$('#bulkDeleteTracks').onclick=async()=>{if(!currentUser||currentUser.id!==VIBEX_OWNER_ID){showAuth('Owner login is required.');return;}const ids=[...$$('#uploadTracks .bulk-track-check:checked')].map(x=>x.dataset.trackId);if(!ids.length){alert('Select at least one song first.');return;}if(!confirm(`Permanently delete ${ids.length} selected song(s) and their uploaded audio files?`))return;const selected=songs.filter(song=>ids.includes(song.id));for(const song of selected){const {error}=await supabaseClient.from('vibex_tracks').delete().eq('id',song.id);if(error){alert('Deletion stopped: '+error.message);await loadCloudData(currentUser);return;}if(song.storage_path){const {error:storageError}=await supabaseClient.storage.from('vibex-music').remove([song.storage_path]);if(storageError)console.warn('Audio cleanup issue:',storageError);}}await loadCloudData(currentUser);setStatus(`${ids.length} song(s) deleted.`);};
+$('#chooseFiles').onclick=()=>{if(!currentUser || currentUser.id!==VIBEX_OWNER_ID){showAuth('Only the VIBEX owner can upload. Everyone can listen without logging in.');return;}$('#fileInput').click();};
+$('#play').onclick=()=>{if(current<0){if(songs.length)playSong(0);return;}if(audio.paused){audio.play();$('#play').textContent='Ⅱ';}else{audio.pause();$('#play').textContent='▶';}};
+$('#next').onclick=()=>{if(songs.length)playNextInQueue();};
+$('#prev').onclick=()=>{if(songs.length)playSong((current-1+songs.length)%songs.length);};
+$('#queueToggle').onclick=()=>$('#queuePanel').classList.toggle('open');
+$('#queueClose').onclick=()=>$('#queuePanel').classList.remove('open');
+$('#queueClear').onclick=()=>{queueIds=[];saveQueue();renderQueue();};
+$('#queueAddLibrary').onclick=()=>{queueIds=[...new Set([...queueIds,...songs.map(s=>s.id)])];saveQueue();renderQueue();};
+try{queueIds=JSON.parse(localStorage.getItem('vibex_queue')||'[]');}catch(e){queueIds=[];}
+$('#likeCurrent').onclick=()=>{if(current>=0)toggleLike(songs[current].id);};
+audio.ontimeupdate=()=>{$('#seek').value=audio.duration?audio.currentTime/audio.duration*100:0;$('#currentTime').textContent=fmt(audio.currentTime);$('#totalTime').textContent=fmt(audio.duration);updateLiveLyrics();};
+$('#seek').oninput=()=>{if(audio.duration)audio.currentTime=audio.duration*$('#seek').value/100;};
+$('#volume').oninput=()=>audio.volume=$('#volume').value;
+audio.onended=()=>{if(songs.length)playNextInQueue();};
+document.addEventListener('click',event=>{
+  const row=event.target.closest('.track[data-song-index]');
+  if(!row||event.target.closest('button'))return;
+  const index=Number(row.dataset.songIndex);if(Number.isInteger(index)&&index>=0)playSong(index);
+});
+// VIBEX AI endpoint: replace this with your deployed Cloudflare Worker URL.
+const VIBEX_AI_ENDPOINT='https://vibex-ai.arush3850.workers.dev/api/chat';
+// Speech recognition captures speech; Gemini understands the meaning and replies naturally.
+const assistantOverlay=$('#assistantOverlay'),assistantStatus=$('#assistantStatus'),assistantMessage=$('#assistantMessage'),assistantMic=$('#assistantMic');
+let vibexRecognition=null,assistantListening=false,assistantGreeted=false,welcomeVoiceStarted=false,recognitionLang='hi-IN',autoListenAfterGreeting=false;
+function vibexSpeak(text,after){
+  if(!('speechSynthesis' in window)){if(after)after();return false;}
+  try{
+    speechSynthesis.cancel();
+    const utterance=new SpeechSynthesisUtterance(text);
+    const voices=speechSynthesis.getVoices();
+    const englishText=/[a-zA-Z]/.test(text)&&!/[\u0900-\u097F]/.test(text);
+    const preferred=englishText
+      ? (voices.find(v=>/^en-IN/i.test(v.lang)&&/female|google|neural/i.test(v.name))||voices.find(v=>/^en-IN/i.test(v.lang))||voices.find(v=>/^en-/i.test(v.lang)))
+      : (voices.find(v=>/^hi-IN/i.test(v.lang)&&/female|google|neural|heera|kalpana/i.test(v.name))||voices.find(v=>/^hi-IN/i.test(v.lang)));
+    if(preferred)utterance.voice=preferred;
+    utterance.lang=preferred?.lang||(englishText?'en-IN':'hi-IN');
+    utterance.rate=.92;utterance.pitch=1.08;utterance.volume=1;
+    utterance.onstart=()=>{if(String(text).includes('Hi Kaushal'))welcomeVoiceStarted=true;assistantStatus.textContent='Speaking…';};
+    utterance.onend=()=>{assistantStatus.textContent='Listening…';if(after)after();};
+    utterance.onerror=()=>{assistantStatus.textContent='Voice playback blocked — allow sound in Chrome';if(after)after();};
+    speechSynthesis.speak(utterance);return true;
+  }catch(_e){if(after)after();return false;}
+}
+function assistantSay(text){assistantMessage.textContent=text;vibexSpeak(text);}
+function normalizeVoiceText(value){return String(value||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9\u0900-\u097f\s]/g,' ').replace(/\s+/g,' ').trim();}
+function findVoiceSong(query){
+  const q=normalizeVoiceText(query);if(!q)return null;
+  const tokens=q.split(' ').filter(Boolean);
+  const ranked=songs.map((song,index)=>{const title=normalizeVoiceText(song.name),artist=normalizeVoiceText(song.artist),album=normalizeVoiceText(song.album);const full=[title,artist,album].filter(Boolean).join(' ');let score=0;
+    if(title===q)score=100;else if(title.includes(q))score=88;else if(q.includes(title)&&title.length>2)score=82;else if(full.includes(q))score=76;
+    const allTokens=full.split(' ');const hits=tokens.filter(t=>allTokens.some(x=>x===t||x.includes(t)||t.includes(x))).length;score=Math.max(score,(hits/Math.max(tokens.length,1))*68);
+    if(artist&&q===artist)score=92;return{song,index,score};}).sort((a,b)=>b.score-a.score);
+  return ranked[0]&&ranked[0].score>=42?ranked[0]:null;
+}
+async function runVoiceCommand(raw){
+  const original=String(raw||'').trim();if(!original)return;
+  assistantStatus.textContent='Understanding you…';
+  assistantMessage.textContent='Let me understand that…';
+  assistantMic.querySelector('b').textContent='Thinking…';
+  try{
+    const response=await fetch(VIBEX_AI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:original,language:/[\u0900-\u097f]/.test(original)?'Hindi':'auto',songs:songs.slice(0,250).map((song,index)=>({index,title:song.name,artist:song.artist,album:song.album})),player:{current:current>=0?songs[current]?.name:null,paused:audio.paused,volume:audio.volume}})});
+    if(!response.ok)throw new Error(response.status===404?'AI backend is not deployed yet.':'AI service could not respond.');
+    const data=await response.json();
+    const action=data.action||'chat';
+    if(action==='play'){
+      const match=findVoiceSong(data.query||original);
+      if(match){playSong(match.index);assistantSay(data.reply||`Playing ${match.song.name}.`);}
+      else{assistantSay(data.reply||`I couldn't find ${data.query||'that song'} in your uploaded library.`);}
+    }else if(action==='pause'){audio.pause();$('#play').textContent='▶';assistantSay(data.reply||'Music paused.');}
+    else if(action==='resume'){audio.play().then(()=>$('#play').textContent='Ⅱ').catch(()=>{});assistantSay(data.reply||'Resuming your music.');}
+    else if(action==='next'){playNextInQueue();assistantSay(data.reply||'Playing the next song.');}
+    else if(action==='previous'){if(songs.length)playSong((current-1+songs.length)%songs.length);assistantSay(data.reply||'Playing the previous song.');}
+    else if(action==='volume_up'){audio.volume=Math.min(1,audio.volume+.15);$('#volume').value=audio.volume;assistantSay(data.reply||'Volume increased.');}
+    else if(action==='volume_down'){audio.volume=Math.max(0,audio.volume-.15);$('#volume').value=audio.volume;assistantSay(data.reply||'Volume decreased.');}
+    else assistantSay(data.reply||'I’m here. Tell me what you’d like to do.');
+  }catch(error){
+    assistantStatus.textContent='AI setup required';
+    assistantSay(error.message.includes('not deployed')?'VIBEX ka AI brain abhi connect nahi hua. Cloudflare Worker deploy karke Gemini API key add karni hogi.':'AI se connection nahi ho paaya. Internet aur Cloudflare Worker setup check karo.');
+  }finally{assistantMic.querySelector('b').textContent='Listening for you';assistantStatus.textContent='Ready';if(autoListenAfterGreeting&&assistantOverlay.classList.contains('open'))setTimeout(()=>{if(!assistantListening)startVoiceListening(recognitionLang);},600);}
+}
+function startVoiceListening(lang){
+  const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!Recognition){assistantStatus.textContent='Speech recognition is not supported in this browser';assistantMessage.textContent='Chrome mein voice recognition support nahi mil raha. Aap text type kar sakte hain.';return;}
+  if(vibexRecognition){try{vibexRecognition.abort();}catch(_e){}}
+  recognitionLang=lang||recognitionLang||'hi-IN';vibexRecognition=new Recognition();vibexRecognition.lang=recognitionLang;vibexRecognition.interimResults=true;vibexRecognition.continuous=false;
+  let gotFinal=false;
+  vibexRecognition.onstart=()=>{assistantListening=true;assistantMic.classList.add('listening');assistantMic.querySelector('b').textContent='Listening…';assistantStatus.textContent=`Listening · ${recognitionLang==='hi-IN'?'Hindi':'English'}`;assistantMessage.textContent=recognitionLang==='hi-IN'?'Haan Kaushal, boliye…':'I’m listening, Kaushal…';};
+  vibexRecognition.onresult=event=>{let transcript='';for(let i=event.resultIndex;i<event.results.length;i++)transcript+=event.results[i][0].transcript;if(event.results[event.results.length-1].isFinal){gotFinal=true;runVoiceCommand(transcript);}};
+  vibexRecognition.onerror=event=>{assistantStatus.textContent=event.error==='not-allowed'?'Allow microphone permission once in Chrome':'Could not hear clearly';if(event.error==='not-allowed')assistantMessage.textContent='Chrome site settings mein microphone ko Allow karna zaroori hai.';};
+  vibexRecognition.onend=()=>{assistantListening=false;assistantMic.classList.remove('listening');assistantMic.querySelector('b').textContent='Listening for you';if(!gotFinal&&autoListenAfterGreeting&&assistantOverlay.classList.contains('open')){const nextLang=recognitionLang==='hi-IN'?'en-IN':'hi-IN';recognitionLang=nextLang;setTimeout(()=>{if(!assistantListening&&assistantOverlay.classList.contains('open'))startVoiceListening(nextLang);},350);}};
+  try{vibexRecognition.start();}catch(_e){assistantStatus.textContent='Microphone needs permission or a tap';assistantMessage.textContent='Please allow microphone access in Chrome. If automatic listening is blocked, tap the microphone once.';}
+}
+function greetKaushal(){
+  if(assistantGreeted)return;assistantGreeted=true;autoListenAfterGreeting=true;
+  assistantOverlay.classList.add('open');assistantOverlay.setAttribute('aria-hidden','false');
+  const greeting='Hi Kaushal! Main VIBEX hoon. Aap Hindi ya English, dono mein baat kar sakte hain. Aapki kya madad kar sakti hoon?';
+  assistantMessage.textContent=greeting;
+  vibexSpeak(greeting,()=>{if(autoListenAfterGreeting&&!assistantListening)startVoiceListening('hi-IN');});
+  // Start listening even if the device has no speech voice available.
+  setTimeout(()=>{if(autoListenAfterGreeting&&!assistantListening&&!vibexRecognition)startVoiceListening('hi-IN');},2500);
+}
+$('#voiceAssistantBtn').onclick=()=>{assistantOverlay.classList.add('open');assistantOverlay.setAttribute('aria-hidden','false');assistantStatus.textContent='Ready when you are';if(!welcomeVoiceStarted)vibexSpeak('Hi Kaushal, main VIBEX hoon. Aapki kya madad kar sakti hoon?',()=>startVoiceListening('hi-IN'));else startVoiceListening('hi-IN');};
+$('#assistantClose').onclick=()=>{autoListenAfterGreeting=false;assistantOverlay.classList.remove('open');assistantOverlay.setAttribute('aria-hidden','true');if(vibexRecognition)try{vibexRecognition.stop();}catch(_e){}};
+assistantMic.onclick=()=>startVoiceListening('hi-IN');
+$('#assistantSend').onclick=()=>{const value=$('#assistantText').value.trim();if(value){$('#assistantText').value='';runVoiceCommand(value);}};
+$('#assistantText').addEventListener('keydown',e=>{if(e.key==='Enter')$('#assistantSend').click();});
+// On launch, show the assistant and attempt a greeting + hands-free listening.
+// Browser privacy/autoplay rules may require a one-time permission grant or tap.
+window.addEventListener('load',()=>setTimeout(greetKaushal,900),{once:true});
+if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=()=>{};
+
+$('#search').oninput=render;
+function switchPage(page){const same=view===page;view=page;if(page!=='collection')activePlaylistId=null;document.querySelectorAll('.page-panel').forEach(p=>p.classList.toggle('active',p.id===page+'Panel'));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===page));render();if(!same)window.scrollTo({top:0,behavior:'auto'});}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>switchPage(b.dataset.page)));
+document.querySelectorAll('[data-query]').forEach(b=>b.addEventListener('click',()=>{const q=b.dataset.query||'';$('#search').value=q;switchPage('search');render();}));
+document.querySelectorAll('[data-collection]').forEach(b=>b.addEventListener('click',()=>openCollection(b.dataset.collection,b.dataset.title)));
+document.querySelectorAll('[data-chip]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-chip]').forEach(x=>x.classList.toggle('active',x===b));if(b.dataset.chip!=='All'){$('#search').value=b.dataset.chip;render();}else{$('#search').value='';render();}}));
+$('#search').addEventListener('input',()=>{if(view!=='search')switchPage('search');else render();});
+$('#plusExplore').onclick=()=>switchPage('home');
+$('#playAll').onclick=()=>{const list=visibleSongs();if(list.length)playSong(songs.indexOf(list[0]));};
+
+supabaseClient.auth.onAuthStateChange((_event,session)=>{
+  const user=session?.user||null;setAuthUI(user);
+  // Public catalogue loads for visitors; owner-only tools load for the owner.
+  Promise.resolve().then(()=>loadCloudData(user));
+});
+(async()=>{const {data:{session}}=await supabaseClient.auth.getSession();setAuthUI(session?.user||null);await loadCloudData(session?.user||null);})();
+document.querySelectorAll('.mood').forEach(m=>m.addEventListener('click',()=>{const q=m.dataset.query||'';$('#search').value=q;switchPage('search');render();}));
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/service-worker.js').catch(error => {
+      console.error('VIBEX service worker registration failed:', error);
+    });
+  });
+}
+</script>
+
+<script id="vibex-2-enhancements">
+(()=>{
+ let shuffleOn=false, repeatOn=false;
+ const shuffleBtn=document.getElementById('shuffle'), repeatBtn=document.getElementById('repeat');
+ if(shuffleBtn){shuffleBtn.addEventListener('click',()=>{shuffleOn=!shuffleOn;shuffleBtn.classList.toggle('active',shuffleOn);shuffleBtn.setAttribute('aria-pressed',String(shuffleOn));});}
+ if(repeatBtn){repeatBtn.addEventListener('click',()=>{repeatOn=!repeatOn;repeatBtn.classList.toggle('active',repeatOn);repeatBtn.setAttribute('aria-pressed',String(repeatOn));});}
+ const next=document.getElementById('next');
+ if(next)next.addEventListener('click',e=>{if(shuffleOn&&typeof songs!=='undefined'&&songs.length>1){const candidates=songs.map((_,i)=>i).filter(i=>i!==current);if(candidates.length&&typeof playSong==='function'){e.stopImmediatePropagation();playSong(candidates[Math.floor(Math.random()*candidates.length)]);}}},true);
+ const audio=document.getElementById('audio');
+ if(audio)audio.addEventListener('ended',e=>{if(repeatOn&&typeof playSong==='function'&&Number.isInteger(current)&&current>=0){e.stopImmediatePropagation();playSong(current);}},true);
+ document.addEventListener('keydown',e=>{
+  const tag=(document.activeElement&&document.activeElement.tagName||'').toLowerCase();
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();const input=document.getElementById('search');if(input){input.focus();input.scrollIntoView({behavior:'smooth',block:'center'});}}
+  if(tag==='input'||tag==='textarea'||e.altKey||e.ctrlKey||e.metaKey)return;
+  if(e.code==='Space'){e.preventDefault();document.getElementById('play')?.click();}
+ });
+})();
+</script>
+</body></html>

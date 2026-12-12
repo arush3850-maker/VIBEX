@@ -1,0 +1,10 @@
+VIBEX AI UPDATE
+
+This ZIP contains the updated index.html connected to your Cloudflare Worker.
+
+Netlify: Open your site dashboard > Deploys. Upload the extracted index.html (or drag the extracted folder containing index.html) to the manual deploy area. Ensure index.html is at the site root and replaces the old homepage file.
+
+Do not upload your Gemini API key. It must remain only in Cloudflare Worker Secrets as GEMINI_API_KEY.
+
+Live site: https://viibex.netlify.app/
+Worker endpoint: https://vibex-ai.arush3850.workers.dev/api/chat
